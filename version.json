@@ -1,17 +1,17 @@
 {
- "n": 61,
- "v": "0.6.1",
+ "n": 70,
+ "v": "0.7",
  "file": "index.html",
- "size": 7796965,
- "sha": "b336a418cf3e86e58fb2f402b25796884bb5b09409b6c0ab658dbd7ce3fce89b",
+ "size": 9106054,
+ "sha": "aed40c6175dea6f2543ffe5732b047cc94ad9d634cd986d75abf779f4bad775e",
  "en": [
-  "The game can update itself.",
-  "Seasons of the village: 1850 to 1900",
-  "Easy, normal and hard fighting"
+  "Talks are film scenes now, with cameras and gestures",
+  "New Sinhala dialogue and voices for everybody",
+  "A new economic centre in the style of 1900"
  ],
  "si": [
-  "ක්‍රීඩාව තනියම අලුත් වෙනවා",
-  "ගමේ යුග: 1850 ඉඳන් 1900 වෙනකම්",
-  "සටන් ලේසි, සාමාන්‍ය, අමාරු"
+  "කතාබහ දැන් චිත්‍රපට දර්ශන වගේ, කැමරා කෝණ සහ අංග චලන එක්ක",
+  "හැමෝටම අලුත් සිංහල දෙබස් සහ කටහඬවල්",
+  "1900 විදියේ අලුත් ආර්ථික මධ්‍යස්ථානයක්"
  ]
 }
