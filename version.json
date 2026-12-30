@@ -1,0 +1,19 @@
+{
+ "n": 92,
+ "v": "0.8.2",
+ "file": "index.html",
+ "size": 9990459,
+ "sha": "0f965743ce11887fc02dd093779099f44e2087ae00d63328a742e8899fb3f295",
+ "en": [
+  "A new save system: your village is saved by itself, in more than one place",
+  "A new journey never erases an old one",
+  "Go back to an earlier point, or keep your village as a file",
+  "The browser asks before the game closes"
+ ],
+ "si": [
+  "අලුත් සේව් ක්‍රමයක්: ගම ඉබේම තැන් කීපයක සේව් වෙනවා",
+  "අලුත් ගමනකින් පරණ එකක් මැකෙන්නේ නෑ",
+  "කලින් තැනකට ආපහු යන්න, ගම ෆයිල් එකක් විදියට තියාගන්න පුළුවන්",
+  "ගේම් එක වැහෙන්න කලින් බ්‍රව්සර් එක අහනවා"
+ ]
+}
