@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><script>(function(){var n=0;try{n=+localStorage.getItem('gama-1850-ver')||0}catch(e){}if(location.protocol!='file:'||!(n>80))return;var L=localStorage,t=(+L.getItem('gama-1850-try')||0)+1;if(t>2){L.setItem('gama-1850-bad',n);L.removeItem('gama-1850-ver');L.removeItem('gama-1850-try');return}L.setItem('gama-1850-try',t);
+<html lang="en"><head><meta charset="utf-8"><script>(function(){var n=0;try{n=+localStorage.getItem('gama-1850-ver')||0}catch(e){}if(location.protocol!='file:'||!(n>91))return;var L=localStorage,t=(+L.getItem('gama-1850-try')||0)+1;if(t>2){L.setItem('gama-1850-bad',n);L.removeItem('gama-1850-ver');L.removeItem('gama-1850-try');return}L.setItem('gama-1850-try',t);
 var back=function(){L.removeItem('gama-1850-ver');L.removeItem('gama-1850-try');location.reload()};try{var q=indexedDB.open('gama-1850-upd',1);q.onupgradeneeded=function(){q.result.createObjectStore('f')};q.onerror=back;q.onsuccess=function(){var r;try{r=q.result.transaction('f').objectStore('f').get('game')}catch(e){return back()}r.onerror=back;r.onsuccess=function(){var g=r.result;if(!g||g.n!==n||!g.html)return back();document.open();document.write(g.html);document.close()}};document.write('<plaintext style="display:none">')}catch(e){back()}})();</script>
 <title>Gama 1850</title>
 <meta name="claude:search" content="Gama 1850 is a 3D open world adventure and village building game set around a fictional Sri Lankan village in 1850. You explore, gather materials, manage an inventory, craft axes and other tools, fish, build and upgrade houses, earn coins from villagers' tasks, trade, ride an elephant, clear enemy camps and sell the loot, light five lamp towers and can turn on survival mode. It has weather, day and night, a map and touch controls.">
@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
 .view ul{margin:0 0 16px;padding-left:20px;max-width:54ch}
 </style>
 <section id="title"><div>
-  <header><h1>Gama 1850</h1><p>Early access 0.8</p></header>
+  <header><h1>Gama 1850</h1><p>Early access 0.8.1</p></header>
   <div id="load"><i id="loadI"></i></div>
   <div id="upd" hidden><b id="updT" role="status"></b><ul id="updL"></ul><div class="row"><button id="updGo" class="main" hidden></button><button id="updF" hidden>Save the new file to share</button><button id="updX">Later</button></div></div>
   <nav class="menu view" id="v-main"><button data-go="campaign" id="goCamp">Campaign</button><button data-go="online">Online <small>play with friends</small></button><button data-go="settings">Settings</button><button data-go="about">About this version</button><button data-go="bye">Exit</button><button data-lang data-notr id="lang">සිංහල</button></nav>
@@ -55,13 +55,13 @@ button:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
     <div id="nok"><p>One computer opens the world. Up to four friends join it with a code. Every player builds their own village on their own land.</p>
       <label class="nf">Your name<input id="nname" maxlength="16" autocomplete="off" data-notr></label>
       <p id="nvil"></p><div class="row"><button id="ncamp">Bring my campaign village</button><button id="nnew">Start a new village</button></div>
-      <h3>Open a world on this computer</h3><div class="row"><button id="nhost" class="main">Host a world</button></div>
+      <h3>Open a world on this computer</h3><div class="row"><button id="nhost" class="main">Host a world</button><button id="nacc"></button></div><p>With full access, friends can look after your village as if it were theirs. You can also choose friend by friend in the player list.</p>
       <h3>Join a friend</h3><div class="row"><input id="ncode" maxlength="8" placeholder="CODE" aria-label="Code" autocomplete="off" autocapitalize="characters" data-notr><button id="njoin" class="main">Join</button></div>
       <details><summary>I have an invite text</summary><textarea id="ninv" class="ntext" rows="3" aria-label="Invite text" data-notr></textarea><div class="row"><button id="nans">Make a reply text</button></div><textarea id="nrep" class="ntext" rows="3" readonly hidden aria-label="Reply text" data-notr></textarea><div class="row"><button id="ncopy" hidden>Copy the reply</button></div></details></div>
     <div id="nno" hidden><p>Playing together works in the one-click file of the game. This web page does not allow computers to connect to each other. Open the file “Gama 1850.html” on every computer, then choose Online there.</p></div>
     <p id="nstat" role="status" hidden></p><div class="row"><button data-go="main">Back</button></div></div>
   <div class="view" id="v-settings" hidden><h2>Settings</h2><div class="row"><button data-as="gfx"></button><button data-as="mute"></button><button data-as="voice"></button><button data-lang data-notr>සිංහල</button><button data-as="fps"></button><button data-as="cam"></button><button data-as="film"></button><button data-as="diff"></button><button id="full">Full screen</button></div><div class="keys" id="keysA"></div><p id="gpu" style="font-size:15px;margin-top:14px"></p><div class="row"><button data-go="main">Back</button></div></div>
-  <div class="view" id="v-about" hidden><h2>Early access 0.8</h2><div class="row"><button id="updC">Check for a new version</button></div><p>You can play the whole campaign, and the game will keep changing.</p><h3>New in 0.8</h3><ul><li>Real Sinhala voices. Every person now speaks with a natural voice, not a machine voice.</li><li>Your village is kept safer when the game starts again.</li></ul><h3>New in 0.7</h3><ul><li>Every talk is a small film scene. Each line has its own camera, and people move their hands and faces with the feeling.</li><li>All spoken words are written again, with jokes, old sayings and answers from you. Every person has a voice and a manner of their own.</li><li>You can turn off the film view in the settings.</li></ul><p style="font-size:15px">Sinhala voices made with the open SinhalaVITS models by Dialog (MPL 2.0).</p><h3>New in 0.6</h3><ul><li>A new economic centre in the style of 1900. A tiled veranda, a roof terrace with stairs, and an upper hall and a clock tower that come with the office upgrades.</li><li>Roofs that looked open from below are closed now.</li><li>The game can update itself. When a new version is ready, press one button. Your village is kept.</li><li>The seasons of the village: reach the targets and ten years pass, from 1850 to 1900. Houses, clothes, work and customs change with the time.</li><li>Easy, normal or hard fighting. Choose it before you start, or change it in the menu at any time.</li></ul><h3>New in 0.5</h3><ul><li>A crafting table in the village: one click renews all your tools, even broken ones. Crafting makes the small parts by itself.</li><li>Online: one computer hosts, up to four friends join with a code, and every player builds a village in the same world.</li><li>A smoother game: everything loads before you start, and the detail level fits your device by itself.</li><li>A smart village planner: straight lanes, houses facing each other, and a Best place button when you build.</li><li>A village map with every place on it. Tap a place to go there, or follow golden lights on the ground.</li><li>The village store opens from anywhere, and what you gather goes there by itself.</li><li>A builder who builds and upgrades houses by himself with goods from the store.</li><li>A material yard that cuts wood and stone and makes goods, and your own shop where villagers buy.</li><li>Every village member has a purse and gives 1% tax each morning. The office shows live numbers for all work.</li></ul><h3>New in 0.4</h3><ul><li>The village office: money, workers, farm, store, market and upgrades in one place.</li><li>Hire up to eight workers and supervise them. They farm, cut wood, break stone, fish, craft and sell.</li><li>Better farming: soil strength, straw and compost.</li><li>Water for the paddy field: a tank, canals, gates and drains that you control.</li><li>Name boards at every house. Write your own name on the houses you build.</li><li>The work book from the village shop: how to do every job, with pictures.</li><li>Turn a building any way you like, and turn or move it after it is built.</li><li>The rice yard: dry, pound and sell your rice, with daily prices and orders.</li><li>A new hero: a Kandyan warrior with eight expressions and moving cloth.</li><li>Play through his eyes in first person.</li></ul><h3>New in 0.3</h3><ul><li>The whole game in Sinhala: story, menus and messages.</li><li>Everyone speaks now, in Sinhala or English: villagers, robbers and you.</li><li>A closer camera, and a character that is easier to see.</li><li>Natural footwork for everyone, driven by a small neural network.</li><li>Paddy farming: plough, flood, plant, weed, harvest and thresh your own rice.</li></ul><h3>Good to know</h3><ul><li>Your journey is saved in this browser only. Clearing the browser's data erases it.</li><li>It needs WebGL 2: a recent Chrome, Edge, Firefox, Safari 15 or newer, Opera, Brave or Samsung Internet.</li><li>If it runs slowly, lower the graphics in Settings.</li></ul><div class="row"><button data-go="main">Back</button></div></div>
+  <div class="view" id="v-about" hidden><h2>Early access 0.8.1</h2><div class="row"><button id="updC">Check for a new version</button></div><p>You can play the whole campaign, and the game will keep changing.</p><h3>New in 0.8.1</h3><ul><li>Playing together: you can give friends full access to your village. They can build, upgrade, look after the workers, use the store and work in the paddy field with you.</li><li>In a shared world the story is shared. Lamps, buffalo, shells, ore and enemy camps that one player has finished are finished for everybody.</li><li>Fixed: the loot chest of an enemy camp could be opened again and again for more money.</li><li>Longer days and short nights. Daylight lasts about nine minutes and the night about two.</li><li>Rain comes only every third or fourth day.</li></ul><h3>New in 0.8</h3><ul><li>Real Sinhala voices. Every person now speaks with a natural voice, not a machine voice.</li><li>Your village is kept safer when the game starts again.</li></ul><h3>New in 0.7</h3><ul><li>Every talk is a small film scene. Each line has its own camera, and people move their hands and faces with the feeling.</li><li>All spoken words are written again, with jokes, old sayings and answers from you. Every person has a voice and a manner of their own.</li><li>You can turn off the film view in the settings.</li></ul><p style="font-size:15px">Sinhala voices made with the open SinhalaVITS models by Dialog (MPL 2.0).</p><h3>New in 0.6</h3><ul><li>A new economic centre in the style of 1900. A tiled veranda, a roof terrace with stairs, and an upper hall and a clock tower that come with the office upgrades.</li><li>Roofs that looked open from below are closed now.</li><li>The game can update itself. When a new version is ready, press one button. Your village is kept.</li><li>The seasons of the village: reach the targets and ten years pass, from 1850 to 1900. Houses, clothes, work and customs change with the time.</li><li>Easy, normal or hard fighting. Choose it before you start, or change it in the menu at any time.</li></ul><h3>New in 0.5</h3><ul><li>A crafting table in the village: one click renews all your tools, even broken ones. Crafting makes the small parts by itself.</li><li>Online: one computer hosts, up to four friends join with a code, and every player builds a village in the same world.</li><li>A smoother game: everything loads before you start, and the detail level fits your device by itself.</li><li>A smart village planner: straight lanes, houses facing each other, and a Best place button when you build.</li><li>A village map with every place on it. Tap a place to go there, or follow golden lights on the ground.</li><li>The village store opens from anywhere, and what you gather goes there by itself.</li><li>A builder who builds and upgrades houses by himself with goods from the store.</li><li>A material yard that cuts wood and stone and makes goods, and your own shop where villagers buy.</li><li>Every village member has a purse and gives 1% tax each morning. The office shows live numbers for all work.</li></ul><h3>New in 0.4</h3><ul><li>The village office: money, workers, farm, store, market and upgrades in one place.</li><li>Hire up to eight workers and supervise them. They farm, cut wood, break stone, fish, craft and sell.</li><li>Better farming: soil strength, straw and compost.</li><li>Water for the paddy field: a tank, canals, gates and drains that you control.</li><li>Name boards at every house. Write your own name on the houses you build.</li><li>The work book from the village shop: how to do every job, with pictures.</li><li>Turn a building any way you like, and turn or move it after it is built.</li><li>The rice yard: dry, pound and sell your rice, with daily prices and orders.</li><li>A new hero: a Kandyan warrior with eight expressions and moving cloth.</li><li>Play through his eyes in first person.</li></ul><h3>New in 0.3</h3><ul><li>The whole game in Sinhala: story, menus and messages.</li><li>Everyone speaks now, in Sinhala or English: villagers, robbers and you.</li><li>A closer camera, and a character that is easier to see.</li><li>Natural footwork for everyone, driven by a small neural network.</li><li>Paddy farming: plough, flood, plant, weed, harvest and thresh your own rice.</li></ul><h3>Good to know</h3><ul><li>Your journey is saved in this browser only. Clearing the browser's data erases it.</li><li>It needs WebGL 2: a recent Chrome, Edge, Firefox, Safari 15 or newer, Opera, Brave or Samsung Internet.</li><li>If it runs slowly, lower the graphics in Settings.</li></ul><div class="row"><button data-go="main">Back</button></div></div>
   <div class="view" id="v-bye" hidden><h2>Until next time</h2><p id="byeText"></p><div class="row"><button data-go="main" class="main">Back to the menu</button></div></div>
 </div></section>
 
@@ -267,7 +267,7 @@ Gama 1850 ¦ ගම 1850
 Early access 0.1 ¦ මුල් පිටපත 0.1
 Early access 0.2 ¦ මුල් පිටපත 0.2
 Early access 0.3 ¦ මුල් පිටපත 0.3
-Early access 0.8 ¦ මුල් පිටපත 0.8
+Early access 0.8.1 ¦ මුල් පිටපත 0.8.1
 New in 0.4 ¦ 0.4 හි අලුත් දේ
 Campaign ¦ කතාව
 continue ¦ දිගටම
@@ -1735,6 +1735,9 @@ A new economic centre in the style of 1900. A tiled veranda, a roof terrace with
 Roofs that looked open from below are closed now. ¦ යටින් බලද්දී හිස්ව පෙනුණු වහලවල් දැන් හරි.
 Real Sinhala voices. Every person now speaks with a natural voice, not a machine voice. ¦ ඇත්ත සිංහල කටහඬවල්. දැන් හැමෝම රොබෝ වගේ නෙවෙයි, මිනිස්සු වගේ කතා කරනවා.
 Sinhala voices made with the open SinhalaVITS models by Dialog (MPL 2.0). ¦ සිංහල කටහඬවල් හැදුවේ Dialog ආයතනයේ විවෘත SinhalaVITS ආකෘතිවලින් (MPL 2.0).
+New in 0.8.1 ¦ 0.8.1 හි අලුත් දේවල්
+Longer days and short nights. Daylight lasts about nine minutes and the night about two. ¦ දවල් දිගයි, රෑ කෙටියි. දවල් එළිය විනාඩි නවයක් විතර, රෑ විනාඩි දෙකක් විතර.
+Rain comes only every third or fourth day. ¦ වැස්ස එන්නේ දවස් තුනකට හතරකට සැරයක් විතරයි.
 New in 0.8 ¦ 0.8 හි අලුත් දේවල්
 Your village is kept safer when the game starts again. ¦ ක්‍රීඩාව ආයෙත් පටන් ගන්නකොට ඔබේ ගම වඩා ආරක්ෂිතයි.
 New in 0.7 ¦ 0.7 හි අලුත් දේවල්
@@ -1855,6 +1858,60 @@ Check for a new version ¦ අලුත් පිටපතක් තියෙන
 The game can update itself. When a new version is ready, press one button. Your village is kept. ¦ ක්‍රීඩාව තනියම අලුත් වෙනවා. අලුත් පිටපතක් ආවාම එක බොත්තමක් ඔබන්න. ඔබේ ගම එහෙම්ම තියෙනවා.
 Film view in talks: on ¦ කතා කරද්දී චිත්‍රපට දසුන: ඔව්
 Film view in talks: off ¦ කතා කරද්දී චිත්‍රපට දසුන: නෑ
+Full access for friends: on ¦ යාළුවන්ට සම්පූර්ණ අවසරය: ඔව්
+Full access for friends: off ¦ යාළුවන්ට සම්පූර්ණ අවසරය: නෑ
+With full access, friends can look after your village as if it were theirs. You can also choose friend by friend in the player list. ¦ සම්පූර්ණ අවසරය දුන්නම යාළුවන්ට ඔබේ ගම තමන්ගේ වගේ බලාගන්න පුළුවන්. ක්‍රීඩක ලැයිස්තුවෙන් එක එක්කෙනාට වෙන වෙනමත් දෙන්න පුළුවන්.
+Playing together: you can give friends full access to your village. They can build, upgrade, look after the workers, use the store and work in the paddy field with you. ¦ එකට සෙල්ලම් කරද්දී යාළුවන්ට ඔබේ ගමට සම්පූර්ණ අවසරය දෙන්න පුළුවන්. ඔවුන්ට ගෙවල් හදන්න, දියුණු කරන්න, සේවකයෝ බලාගන්න, ගබඩාව පාවිච්චි කරන්න, කුඹුරේ එකට වැඩ කරන්න පුළුවන්.
+In a shared world the story is shared. Lamps, buffalo, shells, ore and enemy camps that one player has finished are finished for everybody. ¦ එකට සෙල්ලම් කරන ලෝකයේ කතාව පොදුයි. එක්කෙනෙක් ඉවර කරපු පහන්, මී හරක්, හක්බෙල්ලෝ, යපස් සහ හතුරු කඳවුරු හැමෝටම ඉවරයි.
+Fixed: the loot chest of an enemy camp could be opened again and again for more money. ¦ හැදුවා: හතුරු කඳවුරේ බඩු පෙට්ටිය ආයෙ ආයෙ ඇරලා ඕනවට වඩා සල්ලි ගන්න පුළුවන් වුණ දෝෂය.
+burns for everybody ¦ හැමෝටම දැල්වුණා
+The rice fields are open for everybody ¦ කුඹුරු දැන් හැමෝටම
+The wedding shells are found. Everybody gets one more heart. ¦ මගුලට හක්බෙල්ලෝ හම්බ වුණා. හැමෝටම තව හදවතක්.
+The buffalo are home. Everybody can call Raja the elephant. ¦ හරක් ගෙදර ආවා. හැමෝටම රාජා අලියාට අඬගහන්න පුළුවන්.
+The ore is found. Everybody has an iron-capped staff. ¦ යපස් හම්බ වුණා. හැමෝගෙම පොල්ලට යකඩ තොප්පියක්.
+New buildings are open for everybody ¦ අලුත් ගොඩනැගිලි හැමෝටම විවෘතයි
+You can work in the paddy field of the host now ¦ දැන් ඔබට හොස්ට්ගේ කුඹුරේ වැඩ කරන්න පුළුවන්
+Full access to my village ¦ මගේ ගමට සම්පූර්ණ අවසරය
+Everybody who joins ¦ එන හැමෝටම
+They can build, move, upgrade and take down buildings, choose work for the workers, work in your paddy field, and use your coins and goods. ¦ ඔවුන්ට ගොඩනැගිලි හදන්න, තැන් මාරු කරන්න, දියුණු කරන්න, කඩන්න, සේවකයන්ගේ වැඩ තෝරන්න, කුඹුරේ වැඩ කරන්න, ඔබේ කාසි සහ බඩු පාවිච්චි කරන්න පුළුවන්.
+Turn on ¦ දෙන්න
+Turn off ¦ නවත්වන්න
+Has full access ¦ සම්පූර්ණ අවසරය තියෙනවා
+Can only visit ¦ බලන්න විතරයි පුළුවන්
+Give full access ¦ සම්පූර්ණ අවසරය දෙන්න
+Take access back ¦ අවසරය ආපහු ගන්න
+Bring back my village from before ¦ කලින් තිබුණු ගම ආපහු ගන්න
+Your village returns to how it was before friends got access today. ¦ අද යාළුවන්ට අවසරය දෙන්න කලින් තිබුණු විදියට ගම ආපහු එනවා.
+Bring back ¦ ආපහු ගන්න
+Your village is back as it was ¦ ඔබේ ගම කලින් වගේම ආවා
+This cannot be done ¦ මේක කරන්න බෑ
+This building is not open yet ¦ මේ ගොඩනැගිල්ල තාම හදන්න බෑ
+The village is full ¦ ගම පිරිලා
+Not enough materials in this village ¦ මේ ගමේ ද්‍රව්‍ය මදි
+The owner is working on it now ¦ අයිතිකාරයා දැන් ඒකේ වැඩ කරනවා
+The village office is not open yet ¦ ගමේ කාර්යාලය තාම ඇරලා නෑ
+The owner has not given you full access ¦ අයිතිකාරයා ඔබට සම්පූර්ණ අවසරය දීලා නෑ
+The owner is not in the world ¦ අයිතිකාරයා ලෝකයේ නෑ
+Built ¦ හැදුවා
+Upgraded ¦ දියුණු කළා
+New work ¦ අලුත් වැඩක්
+Hired ¦ සේවයට ගත්තා
+Taken ¦ ගත්තා
+Look after this village ¦ මේ ගම බලාගන්න
+You have full access. ¦ ඔබට සම්පූර්ණ අවසරය තියෙනවා.
+Uses the materials of this village. ¦ මේ ගමේ ද්‍රව්‍ය පාවිච්චි වෙනවා.
+Buildings ¦ ගොඩනැගිලි
+Walk to a building and use it to move, upgrade or take it down. ¦ ගොඩනැගිල්ලක් ළඟට ගිහින්, ඒක මාරු කරන්න, දියුණු කරන්න හෝ කඩන්න.
+Store and coins ¦ ගබඩාව සහ කාසි
+Take goods, or put yours in. ¦ බඩු ගන්න, නැත්නම් ඔබේ බඩු දාන්න.
+Hire workers and choose their jobs. ¦ සේවකයෝ ගන්න, ඔවුන්ගේ වැඩ තෝරන්න.
+Office, store, market, school and roads. ¦ කාර්යාලය, ගබඩාව, වෙළඳපොළ, පාසල සහ පාරවල්.
+Put my goods in ¦ මගේ බඩු දාන්න
+Take 50 ¦ 50ක් ගන්න
+Change work ¦ වැඩ මාරු කරන්න
+Choose the work ¦ වැඩේ තෝරන්න
+More ¦ තව
+The owner gets half of the first materials back. ¦ මුලින් දාපු ද්‍රව්‍යවලින් භාගයක් අයිතිකාරයාට ආපහු ලැබෙනවා.
 Cancel ¦ අවලංගු කරන්න
 R and T ¦ R සහ T
 You picked the wrong road! ¦ උඹ වැරදි පාරක ආවේ!
@@ -1885,6 +1942,7 @@ const SI_RULES=[
 [/^Your (.+) was renewed by itself$/,(m,a)=>`ඔබේ ${tr(a)} ඉබේම අලුත් වුණා`],[/^Your (.+) is nearly worn out\. Click a crafting table to renew it\.$/,(m,a)=>`ඔබේ ${tr(a)} ගෙවිලා ඉවර වෙනවා. අලුත් කරන්න නිර්මාණ මේසයක් ඔබන්න.`],[/^Your (.+) broke\. Click a crafting table to get it back\.$/,(m,a)=>`ඔබේ ${tr(a)} කැඩුණා. ආයෙත් ගන්න නිර්මාණ මේසයක් ඔබන්න.`],[/^Made on the way: (.+)$/,'අතරමග හැදෙනවා: $1'],[/^Free there \((\d+) m\)$/,'එතන නොමිලේ (මී. $1)'],[/^You have (\d+)$/,'ඔබ ළඟ $1'],[/^Needs (a fire|a crafting table|a furnace, or the smithy)$/,(m,a)=>`${tr(a)} ඕන`],[/^(\d+) of (\d+)$/,'$2න් $1'],
 [/^The year (\d+)$/,'$1 අවුරුද්ද'],[/^Begin the year (\d+)$/,'$1 අවුරුද්ද පටන් ගන්න'],[/^What comes in (\d+)$/,'$1දී එන දේවල්'],[/^Year (\d+)\. Targets: (\d+) of (\d+)$/,'$1 අවුරුද්ද. ඉලක්ක: $3න් $2'],[/^Ready for the year (\d+): open the village office$/,'$1 අවුරුද්දට ලෑස්තියි: ගම් කාර්යාලය අරින්න'],[/^All targets are reached! Open the village office and begin the year (\d+)\.$/,'හැම ඉලක්කයක්ම සපුරලා! ගම් කාර්යාලය ඇරලා $1 අවුරුද්ද පටන් ගන්න.'],[/^All targets are reached\. Begin the year (\d+)$/,'හැම ඉලක්කයක්ම සපුරලා. $1 අවුරුද්ද පටන් ගන්න'],[/^The year (\d+) has begun$/,'$1 අවුරුද්ද පටන් ගත්තා'],[/^A gift for the village: (\d+) coins$/,'ගමට තෑග්ගක්: කාසි $1'],[/^Three letters: (.+)$/,'ලියුම් තුනක්: $1'],[/^Letter delivered\. (\d+) coins\.$/,'ලියුම දුන්නා. කාසි $1.'],[/^All letters are delivered\. (\d+) coins\.$/,'හැම ලියුමක්ම දුන්නා. කාසි $1.'],
 [/^New version (.+) is ready$/,'අලුත් පිටපත $1 ලෑස්තියි'],[/^Downloading: (\d+)%$/,'බාගන්නවා: $1%'],
+[/^Village of (.+)$/,'$1ගේ ගම'],[/^(.+) can look after your village now$/,'$1ට දැන් ඔබේ ගම බලාගන්න පුළුවන්'],[/^(.+) cannot change your village any more$/,'$1ට තවදුරටත් ඔබේ ගම වෙනස් කරන්න බෑ'],[/^(.+) gave you full access to the village$/,'$1 ඔබට ගමේ සම්පූර්ණ අවසරය දුන්නා'],[/^(.+) took the full access back$/,'$1 සම්පූර්ණ අවසරය ආපහු ගත්තා'],[/^(\d+) coins\. Workers: (\d+) of (\d+)\.$/,'කාසි $1යි. සේවකයෝ $3න් $2යි.'],
 [/^Water (\d+)%$/,'වතුර $1%'],[/^Weeds (\d+)%$/,'වල් $1%'],[/^Health (\d+)%$/,'සෞඛ්‍යය $1%'],[/^Growing (\d+)%$/,'වැවීම $1%'],[/^Ploughed (\d+)%$/,'හෑම $1%'],[/^Planted (\d+)%$/,'හිටවීම $1%'],
 [/^Your (camp|hamlet|village|large village|town)$/,'ඔබේ $1'],
 [/^(\d+)\/(\d+) (.+)$/,'$3 $1/$2'],[/^(.+) ×(\d+)$/,'$1 ×$2'],[/^(Coffee Road|Wewa Bank|Red Gate|Jungle Edge|Black Banner Fort) (I+)$/,'$1 $2'],
@@ -1935,7 +1993,7 @@ const SI_RULES=[
 [/^You need (an axe|a pickaxe) for this\. (?:Open your bag|Press I) to craft one\.$/,'මේකට $1 ඕන. මල්ලෙන් එකක් හදන්න.'],[/^Needs (an axe|a pickaxe): open crafting$/,'$1 ඕන: හදන්න'],
 [/^You eat\. Food (\d+) of 100\.$/,'කෑවා. කෑම 100න් $1.'],[/^No (.+)$/,'$1 නැත'],[/^Repair: (.+)$/,'හදන්න: $1'],[/^Stand near (.+)\.$/,'$1 ළඟ හිටගන්න.'],
 [/^(.+) Sells for (\d+)\.$/,'$1 කාසි $2කට විකිණේ.'],[/^(.+?) (\d+)\/(\d+)$/,'$1 $2/$3'],
-[/^(.+) is cleared$/,'$1 ජයගත්තා'],[/^The village rewards you with (\d+) coins\. Now open the loot chest\.$/,'ගමෙන් කාසි $1ක තෑග්ගක්. දැන් බඩු පෙට්ටිය අරින්න.'],
+[/^(.+) is cleared$/,'$1 ජයගත්තා'],[/^The village rewards you with (\d+) coins\.$/,'ගමෙන් කාසි $1ක තෑග්ගක්.'],[/^The village rewards you with (\d+) coins\. Now open the loot chest\.$/,'ගමෙන් කාසි $1ක තෑග්ගක්. දැන් බඩු පෙට්ටිය අරින්න.'],
 [/^You saved the village! Everyone puts in for a reward: (\d+) coins\.$/,'ඔබ ගම බේරුවා! හැමෝම එකතු වෙලා කාසි $1ක් දුන්නා.'],
 [/^You found a (.+) and put it on\.$/,'$1 හම්බ වුණා, පැළඳ ගත්තා.'],[/^The robbers got away with (\d+) coins and (\d+) food\.$/,'හොරු කාසි $1ක් සහ කෑම $2ක් අරන් පැන්නා.'],[/^The robbers got away with (\d+) coins\.$/,'හොරු කාසි $1ක් අරන් පැන්නා.'],
 [/^(\d+) fighters, (\d+) metres from the village\. They keep a chest of stolen goods\.$/,'සටන්කරුවෝ $1ක්, ගමේ සිට මීටර් $2යි. හොරකම් කළ බඩු පෙට්ටියක් තියෙනවා.'],
@@ -2537,7 +2595,13 @@ function aimSun(l,x,y,z,dir){const c=l.shadow.camera,q=(c.right-c.left)/l.shadow
 
 const SKY={day:['#2f8dbd','#bfe3ea'],dusk:['#3d5a8a','#f3a27c'],night:['#081a2c','#1a3a4c']};for(const k in SKY)SKY[k]=SKY[k].map(C);
 let dayness=1;const sunD=new THREE.Vector3(),sunF=new THREE.Vector3();
-function setSky(hour,p,calm){const a=(hour-6)/12*Math.PI,sy=Math.sin(a);
+// The clock runs slowly by day and fast by night: about nine minutes of day, a little over two of night.
+const DAY0=5.5,DAY1=18.5,DSEC=42,NSEC=(24*28-(DAY1-DAY0)*DSEC)/(24-DAY1+DAY0);
+const hourRate=h=>1/(h>=DAY0&&h<DAY1?DSEC:NSEC);
+// a shared world counts even hours of 28 seconds; these two change them to the hour on the clock and back
+const evenToHour=p=>{const s=p*28,a=DAY0*NSEC,b=a+(DAY1-DAY0)*DSEC;return s<a?s/NSEC:s<b?DAY0+(s-a)/DSEC:DAY1+(s-b)/NSEC},hourToEven=h=>(h<DAY0?h*NSEC:h<DAY1?DAY0*NSEC+(h-DAY0)*DSEC:DAY0*NSEC+(DAY1-DAY0)*DSEC+(h-DAY1)*NSEC)/28;
+// the sun is up from half past five in the morning to half past six in the evening
+function setSky(hour,p,calm){const a=hour>=DAY0&&hour<DAY1?(hour-DAY0)/(DAY1-DAY0)*Math.PI:Math.PI*(1+(hour-DAY1+24)%24/(24-DAY1+DAY0)),sy=Math.sin(a);
   dayness=smooth(-.1,.22,sy);const dusk=Math.exp(-(((sy-.03)/.17)**2));
   skyU.sun.value.set(Math.cos(a),sy,.35).normalize();skyU.night.value=1-dayness;skyU.dawn.value=calm;
   skyU.top.value.copy(SKY.night[0]).lerp(SKY.day[0],dayness).lerp(SKY.dusk[0],dusk*.7);
@@ -3549,7 +3613,7 @@ const falling=[];
 
 // ---------- building ----------
 let ghostMat=null;
-function openBuild(){if(mode!='play')return;if(!S.q.elder){toast('Talk to Loku Appu first. He has an axe for you.');return}if(P.ride||room||P.swim){toast(room?'Step outside to build':'Stand on open ground to build');return}
+function openBuild(){if(mode!='play')return;if(!S.q.elder){toast('Talk to Loku Appu first. He has an axe for you.');return}{const f=NET.on&&landOf(P.pos.x,P.pos.z);if(f?.acc&&!P.ride&&!room&&!P.swim)return void accAsk(f,{op:'look'},()=>helpBuild(f))}if(P.ride||room||P.swim){toast(room?'Step outside to build':'Stand on open ground to build');return}
   const rk=S.rank,nxt=RANKS[rk+1];panel('Build',`${RANKS[rk][0]}. ${nxt?`${Math.max(0,Math.ceil(nxt[1]-points()))} more building points make it a ${nxt[0].toLowerCase()}.`:'Your village has reached its full size.'} You have ${stockText()||'no materials yet'}.`,
    Object.entries(BP).map(([k,b])=>{const l=b.lv[0],lock=(b.rank||0)>rk;return{t:b.n,d:b.d,c:lock?`Opens when your camp is a ${RANKS[b.rank][0].toLowerCase()}`:costText(l.c),bad:lock||!has2(l.c),b:[['Place',()=>{closeAll();startGhost(k)},lock||!has2(l.c)]]}}))}
 const FRONT={home:1,stall:1,kiln:1,bench:1,pots:1};let turnHold=0;
@@ -3566,7 +3630,7 @@ function editBuilt(o,pin){const b=o.rec,R=BP[b.k].r;closeAll();if(dist(P.pos.x,P
 const ghostCost=()=>'';
 function aimGhost(){const g=ghost,b=BP[g.k];if(P.ride||room||P.swim){stopGhost();return}spinGhost(frameDt);const d=b.r+2.2;if(g.pin){g.x=g.pin.x;g.z=g.pin.z;if(dist(P.pos.x,P.pos.z,g.x,g.z)>b.r+16){stopGhost();return}}else{g.x=P.pos.x-Math.sin(yaw)*d;g.z=P.pos.z-Math.cos(yaw)*d}if(g.k=='fence'&&!g.pin){g.x=Math.round(g.x*2)/2;g.z=Math.round(g.z*2)/2}planSnap(g);
   const[lo,hi]=span(g.k,g.x,g.z);g.why='';let trees=0;
-  if(g.pin){if(dist(P.pos.x,P.pos.z,g.x,g.z)<b.r-(g.k=='home'||g.k=='hall'?.4:0)&&g.k!='fence')g.why='Step back a little'}else{const q=siteWhy(g.k,g.x,g.z);g.why=g.sn&&q[1]&&!q[2]&&q[1]<9?'':q[0]}
+  if(g.pin){if(dist(P.pos.x,P.pos.z,g.x,g.z)<b.r-(g.k=='home'||g.k=='hall'?.4:0)&&g.k!='fence')g.why='Step back a little'}else{const q=siteWhy(g.k,g.x,g.z);g.why=(g.sn||g.to!=null)&&q[1]&&!q[2]&&q[1]<9?'':q[0]}
   g.ok=!g.why;ghostMat.color.set(g.ok?'#7dff9a':'#ff6a55');g.m.position.set(g.x,g.k=='home'||g.k=='hall'?hi-.12:g.k=='garden'?hi:H(g.x,g.z),g.z);g.m.rotation.y=g.r}
 // why a building cannot stand here: [reason, trees or rocks in the way, other things in the way]
 function siteWhy(k,x,z){const g={k,x,z,why:''},b=BP[k],[lo,hi]=span(k,x,z);let trees=0,rest=0;if(lo<1||riverAt(g.x,g.z,b.r+1.6)||BRIDGES.some(q=>dist(q.x,q.z,g.x,g.z)<b.r+q.L/2+1))g.why='Too close to the water';else if(hi-lo>(g.k=='home'||g.k=='hall'?1.5:g.k=='garden'?.6:1.2))g.why='The ground is too steep';
@@ -3582,7 +3646,7 @@ function siteWhy(k,x,z){const g={k,x,z,why:''},b=BP[k],[lo,hi]=span(k,x,z);let t
     plantsNear(g.x,g.z,b.r,p=>{if(YIELD[p.k])trees++});const own=hit.filter(s=>!PLANTS_AT(s));rest=own.length;trees=Math.max(trees,hit.length-rest);if(own.length)g.why='Another building is in the way';else if(trees||hit.length)g.why=`Clear ${Math.max(trees,hit.length)} trees or rocks first`}
   return[g.why,trees,rest]}
 const PLANTS_AT=s=>{const l=plantHash.get(hk(s.x,s.z));return!!l&&l.some(p=>p.x==s.x&&p.z==s.z)};
-function placeGhost(){const g=ghost;if(!g)return;if(!g.ok){toast(g.why,1600);return}if(g.old){const b=g.old;b.x=+g.x.toFixed(2);b.z=+g.z.toFixed(2);b.r=g.t%TAU;g.old=null;stopGhost();const o=reRaise(b);puff(b.x,o.y+1,b.z,36,'#e6c79a',5,.8);knock();toast(g.pin?'Turned':'Moved');save();return}const c=BP[g.k].lv[0].c;if(!has2(c)){toast('Not enough materials');stopGhost();return}pay2(c);const b={u:S.uid++,k:g.k,x:+g.x.toFixed(2),z:+g.z.toFixed(2),r:g.t%TAU,l:1};S.built.push(b);raise(b,true);knock();const again=g.k=='fence'&&has2(c);if(!again)stopGhost();
+function placeGhost(){const g=ghost;if(!g)return;if(!g.ok){toast(g.why,1600);return}if(g.to!=null)return placeTheirs(g);if(g.old){const b=g.old;b.x=+g.x.toFixed(2);b.z=+g.z.toFixed(2);b.r=g.t%TAU;g.old=null;stopGhost();const o=reRaise(b);puff(b.x,o.y+1,b.z,36,'#e6c79a',5,.8);knock();toast(g.pin?'Turned':'Moved');save();return}const c=BP[g.k].lv[0].c;if(!has2(c)){toast('Not enough materials');stopGhost();return}pay2(c);const b={u:S.uid++,k:g.k,x:+g.x.toFixed(2),z:+g.z.toFixed(2),r:g.t%TAU,l:1};S.built.push(b);raise(b,true);knock();const again=g.k=='fence'&&has2(c);if(!again)stopGhost();
   toast(g.k=='home'?(S.built.filter(q=>q.k=='home').length==1?'Your first house! Walk in to sleep there.':'A new house. Someone will move in by morning.'):`${BP[g.k].n} built`);checkRank();save()}
 const knock=()=>{for(let i=0;i<4;i++)tone(260+i*30,.09,'square',.12,120,i*.16)};
 function checkRank(){const p=points();while(S.rank<4&&p>=RANKS[S.rank+1][1]){S.rank++;const r=RANKS[S.rank];earn(r[2],'Gifts');SFX.grand();flash('place',`Your ${r[0].toLowerCase()}`,4200);setTimeout(()=>toast(`Your settlement is now a ${r[0].toLowerCase()}. Gift: ${r[2]} coins.${S.rank==1?' Market stalls and rest halls are open to build.':S.rank==2?' Tiled buildings are open.':''}`,6000),600)}}
@@ -3927,15 +3991,16 @@ function wake(c){c.live=true;c.crew=[];CREW[c.lv].forEach((k,j)=>{if(c.dead?.has
 function sleepCamp(c){c.live=false;for(const f of c.crew)if(foes.includes(f)){scene.remove(f.m);foes.splice(foes.indexOf(f),1)}}
 function fallen(f){ // called once when a person is beaten
  const chief=f.kind=='chief',T=[['silver',.4,2],['spice',.35,2],['food',.35,2],['silk',.22,1],['iron',.22,1],['rope',.25,1],['bandage',.2,1],['gem',f.kind=='brute'?.22:.05,1]],L={};for(const[k,p,n]of T)if(Math.random()<p)L[k]=1+Math.floor(Math.random()*n);if(chief){L.gem=(L.gem||0)+1;L.silver=(L.silver||0)+3}if(!Object.keys(L).length)L.silver=1;dropBag(f.x+rand(-.6,.6),f.z+rand(-.6,.6),L);
- const c=f.crew;if(c){(c.dead||(c.dead=new Set())).add(f.j);if(c.dead.size>=CREW[c.lv].length){S.camps[c.i]={d:S.day,box:0};c.dead=null;S.cleared=(S.cleared||0)+1;const pay=Math.round([0,35,80,170][c.lv]*DF().pay);earn(pay);SFX.grand();flash('place',`${c.name} is cleared`,4200);setTimeout(()=>toast(`The village rewards you with ${pay} coins. Now open the loot chest.`,5500),900);if(S.way&&dist(S.way.x,S.way.z,c.x,c.z)<20)S.way=null;save()}}
+ const c=f.crew;if(c){(c.dead||(c.dead=new Set())).add(f.j);if(c.dead.size>=CREW[c.lv].length){const took=chestOpen(c);S.camps[c.i]={d:S.day,box:0,stole:stoleOf(c)};c.dead=null;S.cleared=(S.cleared||0)+1;const pay=Math.round([0,35,80,170][c.lv]*DF().pay);earn(pay);SFX.grand();flash('place',`${c.name} is cleared`,4200);setTimeout(()=>toast(took?`The village rewards you with ${pay} coins.`:`The village rewards you with ${pay} coins. Now open the loot chest.`,5500),900);if(S.way&&dist(S.way.x,S.way.z,c.x,c.z)<20)S.way=null;save()}}
  if(f.raid&&raid){raid.left--;if(raid.left<=0){const p=20+raid.n*10;raid=null;earn(p,'Gifts');SFX.grand();toast(`You saved the village! Everyone puts in for a reward: ${p} coins.`,5500);save()}}}
 
 // ---------- loot on the ground ----------
 const bags=[];let bagGeo=null;
 function dropBag(x,z,L){if(!bagGeo)bagGeo=merge([part(ico(.24,1),'#8a6a3e',[0,.2,0],[0,0,0],[1,.9,1]),part(cyl(.07,.12,.14,12),'#8a6a3e',[0,.42,0]),part(new THREE.TorusGeometry(.085,.02,6,14),'#d9ae54',[0,.4,0],[Math.PI/2,0,0])]);const m=put(bagGeo,x,z,rand(0,6),1,floorAt(x,z,P.pos.y+1)),g=glow('#ffd24a',1.5);g.position.y=.4;m.add(g);bags.push({x,z,m,L,t:240});if(bags.length>14){scene.remove(bags[0].m);bags.shift()}}
 function takeLoot(L){for(const[k,n]of Object.entries(L))if(k=='coins')earn(n);else take(k,n);SFX.pick();save()}
-function openChest(c){const s=S.camps[c.i]||(S.camps[c.i]={d:-9,box:0});if(foes.some(f=>f.crew==c&&/chase|wind|lunge|aim|stun/.test(f.st))){toast('Not while they are fighting you');return}s.box=1;if(s.d==-9&&!campClear(c))s.stole=S.day;const l=c.lv,L={coins:15*l+Math.floor(rand(0,12)),silver:1+l,spice:1+l,silk:l,iron:l,food:2,bandage:1};if(l>1)L.gem=l-1;puff(c.chest.x,c.chest.y+1.1,c.chest.z,36,'#ffd24a',3,1);takeLoot(L);const g=l==1?'sword':l==2?'padded':'brass';if(!S.own.includes(g)){S.own.push(g);S.gear[GEAR[g].s]=g;dressHero();setTimeout(()=>toast(`You found a ${GEAR[g].n.toLowerCase()} and put it on.`,4500),900)}save()}
-const chestOpen=c=>{const s=S.camps[c.i];return!!s&&(s.box&&(S.day-Math.max(s.d,s.stole??-9)<3))};
+function openChest(c){if(chestOpen(c))return;const s=S.camps[c.i]||(S.camps[c.i]={d:-9,box:0});if(foes.some(f=>f.crew==c&&/chase|wind|lunge|aim|stun/.test(f.st))){toast('Not while they are fighting you');return}s.box=1;s.stole=S.day;const l=c.lv,L={coins:15*l+Math.floor(rand(0,12)),silver:1+l,spice:1+l,silk:l,iron:l,food:2,bandage:1};if(l>1)L.gem=l-1;puff(c.chest.x,c.chest.y+1.1,c.chest.z,36,'#ffd24a',3,1);takeLoot(L);const g=l==1?'sword':l==2?'padded':'brass';if(!S.own.includes(g)){S.own.push(g);S.gear[GEAR[g].s]=g;dressHero();setTimeout(()=>toast(`You found a ${GEAR[g].n.toLowerCase()} and put it on.`,4500),900)}save()}
+// one load of goods for every three days, whether the camp was cleared, robbed or both
+const stoleOf=c=>{const s=S.camps[c.i];return s?s.stole??(s.box?s.d:-9):-9},chestOpen=c=>S.day-stoleOf(c)<3;
 function campSpots(add){for(const b of bags)add(b.x,b.z,2,'Take the loot',()=>{takeLoot(b.L);scene.remove(b.m);bags.splice(bags.indexOf(b),1);P.bend=.5});for(const c of CAMPS)if(!chestOpen(c))add(c.chest.x,c.chest.z,2.3,'Open the loot chest',()=>openChest(c))}
 
 // ---------- archers ----------
@@ -4091,7 +4156,7 @@ function farmClock(){const F=S.farm,now=S.day*24+S.hour;if(F.t==null||now<F.t)F.
 const harvestN=o=>Math.max(2,Math.round(9*o.q*(.66+.43*(o.f??.8))))+(o.w<.3?2:0)+(o.m?2:0),clearPlot=o=>Object.assign(o,{s:0,p:0,g:0,q:1,d:0,c:0,sc:0,n:0,n2:0,old:1,m:0,f:Math.max(.15,(o.f??.8)-.16)});
 const doing=(a,d,tool,snd,f)=>{P.work={a,t:0,d,tool,snd,f,hit:false};P.vel.set(0,0,0)};
 function plotTask(k){const o=S.farm.plots[k],ground=P.pos.y<PADDY.h+1.2;if(!ground)return null;
-  if(!mine(k)){if(S.q.farmer>1&&FARM.buy.includes(k)&&(o.s==0||o.s==4||o.s==1))return{label:'Buy this plot for 60 coins',f:S.coins<60?null:()=>{spend(60,'Farm');S.farm.mine.push(k);Object.assign(o,{q:1,d:0});SFX.grand();toast('This plot is yours now');save()}};return null}
+  if(!mine(k)){if(!ACC.fp&&S.q.farmer>1&&FARM.buy.includes(k)&&(o.s==0||o.s==4||o.s==1))return{label:'Buy this plot for 60 coins',f:S.coins<60?null:()=>{spend(60,'Farm');S.farm.mine.push(k);Object.assign(o,{q:1,d:0});SFX.grand();toast('This plot is yours now');save()}};return null}
   if(o.fill)return null;const[x,z]=plotXZ(k);
   if(o.s==0){if(team&&team.k==k)return null;if(S.q.herd==2&&team)return{label:'Plough with the buffalo',f:()=>{team.k=k;team.call=true;tone(140,.7,'sawtooth',.1,95);toast('The buffalo set to work')}};if(!tier('dig'))return{label:'Needs a digging tool: open crafting',f:()=>openBag('craft')};
     return{label:'Plough the plot',f:()=>doing('hoe',1.6,'dig','soil',()=>{wear('dig');if((o.p+=[0,.17,.25,.34][tier('dig')||1])>=.99){o.s=1;o.p=0;o.old=0;SFX.pick();toast('Ploughed. Now let the water in.')}})}}
@@ -4591,7 +4656,7 @@ function villageLevel(){const E=eco(),p=villagePts();while(ecoOpen()&&E.lv<4&&p>
 // ---------- what the workers do ----------
 const wSkill=w=>WK[w.i][2+JOBS[w.job].s]+(w.xp||0),wName=w=>WK[w.i][0],wPower=w=>(.55+.17*wSkill(w))*(.45+.7*w.m)*(lvOf('tools')?1.2:1)*(lvOf('road')?1.15:1)*(w.sup>0?1.5:1);
 const YRD=YARD.shed,at3=(k,x,z,a,t)=>({k,x,z,a,t});
-function farmTasks(){const E=eco(),F=S.farm,Y=yard(),st=k=>stored(k),L=[],plots=F.mine.filter(k=>!E.plan[k]);
+function farmTasks(){const E=eco(),F=S.farm,Y=yard(),st=k=>stored(k),L=[],plots=ACC.fp?[]:F.mine.filter(k=>!E.plan[k]);
  for(const k of plots){const o=F.plots[k],[x,z]=plotXZ(k),q=(a,t,dx=0)=>at3(a,x+((k*7)%5-2)*.9+dx,z+((o.p||o.c||o.d||0)-.5)*8.6,t,k);
   if(o.s==4)L.push([0,q('gather','plant')]);if(o.s==3){if(o.c==0&&o.w>.3){if(!o.drain)o.drain=1}else L.push([1,q('cut','plant')])}
   if(o.s==1){if(o.p==0&&!o.m&&st('compost')>=2)L.push([2,q('compost','plant')]);else if(o.p==0&&o.w<.45){if(!o.fill&&flowIn()>0)o.fill=1}else if(o.p>0||st('seed')>=3||E.auto&&S.coins>=4)L.push([2,q('plantr','plant')])}
@@ -4704,7 +4769,7 @@ function pgWork(B,E){const max=WMAX[lvOf('office')];B.append(el('h3','','Workers
 function pgFarm(B,E){const F=S.farm,Y=yard();B.append(el('h3','','Farm'),el('p','olead','Your workers follow this plan. You can always work beside them.'));if(!F.mine.length){B.append(el('p','','You have no plots yet. Talk to Menika, the rice farmer.'));return}
  const ch=el('div','ochain');for(const[k,x]of[['seed',0],['sheaf',0],['paddy',Y.m.reduce((s,m)=>s+(m?m.n:0),0)],['dpaddy',Math.ceil(Y.in)],['rice',Math.floor(Y.out)]]){const c=el('div');c.append(ico2(k),el('b','',String(have(k)+x)),el('small','',NAME[k]));ch.append(c)}B.append(ch);
  const T=el('div','oplots');for(const k of F.mine){const o=F.plots[k],c=el('div','oplot'),f=o.f??.8;c.append(el('b','',o.s==2?`Growing ${Math.floor(o.g*100)}%`:FST[o.s]));const g=el('div','oskill');g.append(el('span','',o.m?'Soil with compost':'Soil'),bar(f,f<.4?'low':'soil'),el('span','','Water'),bar(o.w,'wat'),el('span','','Health'),bar(o.q,o.q<.4?'low':''));c.append(g);const l=el('label','ocheck'),i=el('input');i.type='checkbox';i.checked=!E.plan[k];i.onchange=()=>{if(i.checked)delete E.plan[k];else E.plan[k]=1;redo()};l.append(i,el('span','','Workers look after it'));c.append(l);T.append(c)}B.append(T);
- const nb=FARM.buy.find(k=>!F.mine.includes(k)&&[0,1,4].includes(F.plots[k].s)),r=el('div','row');r.append(btn('Water and canals',()=>{closeAll();openWater()},false,true));if(S.q.farmer>1&&FARM.buy.some(k=>!F.mine.includes(k)))r.append(btn('Buy a plot for 60 coins',()=>{spend(60,'Farm');F.mine.push(nb);Object.assign(F.plots[nb],{q:1,d:0});SFX.grand();redo()},nb==null||S.coins<60));r.append(btn('Buy 6 seed paddy for 8 coins',()=>{spend(8,'Farm');putStore('seed',6);redo()},S.coins<8));B.append(r);
+ const nb=FARM.buy.find(k=>!F.mine.includes(k)&&[0,1,4].includes(F.plots[k].s)),r=el('div','row');r.append(btn('Water and canals',()=>{closeAll();openWater()},false,true));if(S.q.farmer>1&&FARM.buy.some(k=>!F.mine.includes(k)))r.append(btn('Buy a plot for 60 coins',()=>{spend(60,'Farm');F.mine.push(nb);Object.assign(F.plots[nb],{q:1,d:0});SFX.grand();redo()},nb==null||S.coins<60||!!ACC.fp));r.append(btn('Buy 6 seed paddy for 8 coins',()=>{spend(8,'Farm');putStore('seed',6);redo()},S.coins<8));B.append(r);
  const l=el('label','ocheck'),i=el('input');i.type='checkbox';i.checked=!!E.auto;i.onchange=()=>{E.auto=i.checked?1:0;redo()};l.append(i,el('span','','Workers may buy seed when the store has none'));B.append(l,el('h4','','How to keep the soil strong'),el('p','','Every harvest makes the soil weaker. Threshing leaves straw. Two straw make one compost, and two compost feed one plot. Workers do this too.'))}
 function pgStore(B,E){B.append(el('h3','','Store'),el('p','olead',`Goods: ${Math.round(storeSum())} of ${storeCap()}. Building and crafting can use what is here.`),bar(storeSum()/storeCap(),storeSum()>storeCap()*.9?'low':''));const mine2=GOODS.filter(k=>S.inv[k]>0);const r=el('div','row');r.append(btn('Put my goods in the store',()=>{for(const k of mine2){const n=k=='food'||k=='seed'?Math.max(0,S.inv[k]-6):S.inv[k];S.inv[k]-=putStore(k,n)}knock();redo()},!mine2.length||storeSum()>=storeCap(),true));B.append(r,el('p','','The market worker sells what is above the number you keep.'));
  const T=el('div','ostore');for(const k of GOODS){const n=stored(k),m=S.inv[k]||0;if(!n&&!m&&!(k in E.sell))continue;const c=el('div','ogood'),nm=el('div');nm.append(el('b','',NAME[k]),el('small','',m?`In the store: ${n}. In your bag: ${m}`:`In the store: ${n}`));c.append(ico2(k),nm);const pr=mPrice(k);c.append(el('span','oprice',`${pr<10?pr.toFixed(1):Math.round(pr)} coins`));const a=el('div','ostep'),keep=E.sell[k]??20,on=k in E.sell&&!E.off[k],set=v=>()=>{E.sell[k]=Math.max(0,keep+v);redo()};a.append(btn('−',set(-10),!on||!keep),el('span','',`Keep ${keep}`),btn('+',set(10),!on));const l=el('label','ocheck'),i=el('input');i.type='checkbox';i.checked=on;i.onchange=()=>{if(i.checked){delete E.off[k];if(!(k in E.sell))E.sell[k]=20}else E.off[k]=1;redo()};l.append(i,el('span','','Sell'));a.append(l);c.append(a);const q=el('div','ostep');q.append(btn('Take 10',()=>{const v=Math.min(10,n);takeStore(k,v);gain(k,v);redo()},!n),btn('Sell 10 now',()=>{let v=0,x=Math.min(10,n);for(let j=0;j<x;j++){v+=mPrice(k)*.85;takeStore(k,1);goodsNote(k,1,'sold');E.gl[k]=(E.gl[k]||0)+1}earn(Math.round(v),k=='rice'?'Rice':'Market');redo()},!n));c.append(q);T.append(c)}B.append(T)}
@@ -4795,7 +4860,7 @@ function pgAll(B,E){B.append(el('h3','','All village work'),el('p','olead','Live
  const t=el('table','otab'),h=el('tr');for(const q of['Goods','Made','Used','Sold','In the store','Made yesterday'])h.append(el('th','',q));t.append(h);let n=0;for(const k of GOODS){const p=pr[k]||[0,0,0],yy=y[k]?.[0]||0;if(!p.some(v=>v>.4)&&!yy&&!stored(k))continue;n++;const r=el('tr');r.append(el('td','',NAME[k]),...[p[0],p[1],p[2],stored(k),yy].map(v=>el('td','num',String(Math.round(v)))));t.append(r)}const w=el('div','oscroll');w.append(t);B.append(n?w:el('p','','Nothing yet'))}
 // the office stays live: time runs on slowly while it is open
 let liveT=0;
-function stepOffice(dt){if(!offOpen||!ecoOpen())return;S.hour+=dt/25;if(S.hour>=24){S.hour-=24;S.day++}farmClock();if(S.day>S.lastDay)newDay();if((liveT-=dt)<0){liveT=2;const a=document.activeElement;if(a&&$('opage').contains(a)&&/SELECT|INPUT/.test(a.tagName))return;if($('opage').querySelector('button:active'))return;drawOffice()}}
+function stepOffice(dt){if(!offOpen||!ecoOpen())return;S.hour+=dt*hourRate(S.hour);if(S.hour>=24){S.hour-=24;S.day++}farmClock();if(S.day>S.lastDay)newDay();if((liveT-=dt)<0){liveT=2;const a=document.activeElement;if(a&&$('opage').contains(a)&&/SELECT|INPUT/.test(a.tagName))return;if($('opage').querySelector('button:active'))return;drawOffice()}}
 
 </script>
 <script>
@@ -4977,7 +5042,7 @@ function ratePlace(k,x,z){const[lo,hi]=span(k,x,z),flat=clamp(1-(hi-lo)/1.5),sl=
 
 // ---------- help while you place a building ----------
 let plotM=[],plotT=0,plotL=[],rateT=0;
-function planSnap(g){if(g.pin||!PKIND.includes(g.k))return;const now=time;if(now>plotT||g.pk!=g.k){plotT=now+1.2;g.pk=g.k;plotL=planSlots(g.k).slice(0,14)}const s=plotL.find(s=>dist(s.x,s.z,g.x,g.z)<(BP[g.k].r>3?4.6:2.6));if(s){g.x=s.x;g.z=s.z;if(g.sn!=s.x+','+s.z){g.sn=s.x+','+s.z;g.t=g.r+Math.atan2(Math.sin(s.r-g.r),Math.cos(s.r-g.r));tone(660,.06,'triangle',.05,880)}}else g.sn=null}
+function planSnap(g){if(g.pin||g.to!=null||!PKIND.includes(g.k))return;const now=time;if(now>plotT||g.pk!=g.k){plotT=now+1.2;g.pk=g.k;plotL=planSlots(g.k).slice(0,14)}const s=plotL.find(s=>dist(s.x,s.z,g.x,g.z)<(BP[g.k].r>3?4.6:2.6));if(s){g.x=s.x;g.z=s.z;if(g.sn!=s.x+','+s.z){g.sn=s.x+','+s.z;g.t=g.r+Math.atan2(Math.sin(s.r-g.r),Math.cos(s.r-g.r));tone(660,.06,'triangle',.05,880)}}else g.sn=null}
 function stepPlan(){const on=ghost&&!ghost.pin&&PKIND.includes(ghost.k);$('spinB').hidden=!on;$('spinR').hidden=!on;if(!on){if(plotM.length){for(const m of plotM)scene.remove(m);plotM=[]}return}
  while(plotM.length<14){const m=new THREE.Mesh(new THREE.RingGeometry(.86,1,4,1).rotateZ(Math.PI/4).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ffd24a',transparent:true,opacity:.85,depthWrite:false,side:2}));m.visible=false;scene.add(m);plotM.push(m)}
  plotM.forEach((m,i)=>{const s=plotL[i];m.visible=!!s;if(!s)return;const R=BP[ghost.k].r*1.3;m.position.set(s.x,span(ghost.k,s.x,s.z)[1]+.35,s.z);m.scale.set(R,1,R);m.rotation.y=s.r;m.material.color.set(i?'#bfe8a0':'#ffd24a');m.material.opacity=i?.5:.65+.25*Math.sin(time*4)});
@@ -5126,12 +5191,12 @@ let fire5=0,fireN=0;function stepFire(dt){if(fire5<=0)return;fire5-=dt;if((fireN
 <script>
 // Playing together. One computer hosts the world, up to four friends join it with a short code. Every player keeps their own village, on their own land.
 // The browsers talk to each other directly (WebRTC). A small public service only helps them find each other; with an invite text even that is not needed.
-const LANDS=[[0,110,'Weli Gama'],[-120,204,'Wewa Side'],[120,280,'Coffee Side'],[190,120,'Rock Side'],[-180,-120,'Jungle Side']],PCOL=['#c9302c','#1f7a8c','#d98a3a','#6b4a9c','#4f8f3a'],MAXP=5,KEY2='gama-1850-online',NETV=2;
+const LANDS=[[0,110,'Weli Gama'],[-120,204,'Wewa Side'],[120,280,'Coffee Side'],[190,120,'Rock Side'],[-180,-120,'Jungle Side']],PCOL=['#c9302c','#1f7a8c','#d98a3a','#6b4a9c','#4f8f3a'],MAXP=5,KEY2='gama-1850-online',NETV=4;
 const VC={x:0,z:110,min:30,max:112};
 const NET={on:false,host:false,live:false,me:0,name:'',code:'',P:new Map(),L:new Map(),T0:0,at:0,wx:0,peer:null,up:null,try:0};
 const netErr=t=>{$('nstat').textContent=t;$('nstat').hidden=!t};
 const clean=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n),num=(v,a,b,d=0)=>Number.isFinite(+v)?clamp(+v,a,b):d;
-const netT=()=>NET.T0+(performance.now()-NET.at)/25000,netDay=()=>Math.floor(netT()/24);
+const netT=()=>NET.T0+(performance.now()-NET.at)/28000,netDay=()=>Math.floor(netT()/24);
 const canNet=()=>typeof RTCPeerConnection=='function'&&!/claude/i.test(location.host+' '+(document.referrer||''))&&!window.claude;
 // ---------- wires: every message is JSON text, long ones are cut into pieces ----------
 function wire(raw,say2){const w={open:true,seen:performance.now(),buf:{},n:0,send(o){if(!w.open)return;const s=JSON.stringify(o);try{if(s.length<9000)raw.send(s);else{const id=++w.n,k=Math.ceil(s.length/8000);for(let i=0;i<k;i++)raw.send(JSON.stringify({_:id,i,k,d:s.slice(i*8000,i*8000+8000)}))}}catch(e){}},got(t){w.seen=performance.now();let o;try{o=typeof t=='string'?JSON.parse(t):t}catch(e){return}if(!o||typeof o!='object')return;if(o._){if(!(o.k>0&&o.k<80)||!(o.i>=0&&o.i<o.k))return;const b=w.buf[o._]||(w.buf={[o._]:{p:[],c:0}},w.buf[o._]);if(b.p[o.i]==null){b.p[o.i]=String(o.d);b.c++}if(b.c==o.k){delete w.buf[o._];w.got(b.p.join(''))}return}try{say2(o,w)}catch(e){console.warn('net',e)}},close(){if(!w.open)return;w.open=false;try{raw.close()}catch(e){}w.gone&&w.gone()}};return w}
@@ -5142,13 +5207,13 @@ function wireRtc(pc,ch,h,ready){const w=wire({send:s=>ch.send(s),close:()=>pc.cl
 // ---------- the online village ----------
 const loadNet=()=>{try{return JSON.parse(localStorage.getItem(KEY2))}catch(e){return null}};
 function netStart(land,T,wx){let s=loadNet(),fromCamp=false;if(!s||$('nnew').dataset.pick){if($('nnew').dataset.pick=='camp'&&saved){s=JSON.parse(JSON.stringify(saved));s.vp=null;s.land=0;fromCamp=true}else if(!s||$('nnew').dataset.pick=='new'){s=fresh();s.coins=80;s.land=-1;s.wx=0}}
- delete $('nnew').dataset.pick;NET.on=true;NET.live=true;NET.me=land;NET.T0=T;NET.at=performance.now();NET.wx=wx;NET.day0=null;const L=LANDS[land];Object.assign(VC,{x:L[0],z:L[1],min:land?0:30,max:land?74:112});const was=s.land;s.land=land;s.surv=false;s.hour=((T%24)+24)%24;if(was!==land&&!(land==0&&fromCamp)){s.vp=null;s.x=L[0];s.z=L[1]}
- begin(s);if(!S.q.elder){S.q.elder=1;giveTool('knife',1);giveTool('axe',1);take('rope',1)}
+ delete $('nnew').dataset.pick;NET.on=true;NET.live=true;NET.me=land;NET.T0=T;NET.at=performance.now();NET.wx=wx;NET.day0=null;const L=LANDS[land];Object.assign(VC,{x:L[0],z:L[1],min:land?0:30,max:land?74:112});const was=s.land;s.land=land;s.surv=false;s.hour=evenToHour(((T%24)+24)%24);if(was!==land&&!(land==0&&fromCamp)){s.vp=null;s.x=L[0];s.z=L[1]}
+ ACC.saved=false;ACC.gr.clear();ACC.ask.clear();begin(s);if(!S.q.elder){S.q.elder=1;giveTool('knife',1);giveTool('axe',1);take('rope',1)}
  if(was!==land&&S.built.length&&!(land==0&&fromCamp)){S.eco&&S.eco.bd&&(S.eco.bd.j=null);tidyUp(true);if(S.vp)S.vp.old=null}
  if(was!==land||was==null){const l=vplan().L[0],q=landing(...(l?lanePt(l,laneEnds(l)[0]-2,0):[L[0],L[1]]));if(q){P.pos.set(q[0],H(...q)+.1,q[1]);P.safe.copy(P.pos);snapCam()}}
- reveal(L[0],L[1],130);fixP=null;save();$('netc').hidden=false;$('tPl').hidden=false;netChip();NET.bk='';NET.sent=0;netErr('');flash('place',L[2],3000);
+ ACC.base=wSnap();ACC.bday=S.day;wKey='';reveal(L[0],L[1],130);fixP=null;save();$('netc').hidden=false;$('tPl').hidden=false;netChip();NET.bk='';NET.sent=0;netErr('');flash('place',L[2],3000);
  setTimeout(()=>toast(land?`This is your land: ${L[2]}. Press B to build your village.`:'Your world is open. Give the code to your friends.',7000),1200)}
-function netStop(msg){for(const p of[...NET.P.values()])dropPlayer(p);NET.P.clear();NET.L.forEach(w=>{w.gone=null;w.close()});NET.L.clear();if(NET.up){NET.up.gone=null;NET.up.close();NET.up=null}try{NET.peer&&NET.peer.destroy()}catch(e){}NET.peer=null;NET.on=NET.live=NET.host=false;NET.code='';Object.assign(VC,{x:0,z:110,min:30,max:112});$('netc').hidden=true;$('tPl').hidden=true;$('chatbox').hidden=true;netLog.length=0;drawChat();if(msg)netErr(msg)}
+function netStop(msg){farmBack();for(const p of[...NET.P.values()])dropPlayer(p);NET.P.clear();NET.L.forEach(w=>{w.gone=null;w.close()});NET.L.clear();if(NET.up){NET.up.gone=null;NET.up.close();NET.up=null}try{NET.peer&&NET.peer.destroy()}catch(e){}NET.peer=null;NET.on=NET.live=NET.host=false;NET.code='';Object.assign(VC,{x:0,z:110,min:30,max:112});$('netc').hidden=true;$('tPl').hidden=true;$('chatbox').hidden=true;netLog.length=0;drawChat();if(msg)netErr(msg)}
 // ---------- hosting ----------
 const newCode=()=>{const A='ABCDEFGHJKLMNPRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint32Array(6));return[...b].map(v=>A[v%A.length]).join('')};
 const myName=()=>clean($('nname').value,16)||tr('Player');
@@ -5161,10 +5226,10 @@ function hostWorld(again=0){keepName();audio();netErr('Opening your world…');c
 function hostGot(w,m){if(m.k=='hello'){if(w.id!=null)return;if(m.v!==NETV){w.send({k:'no',t:'version'});setTimeout(()=>w.close(),400);return}
   const used=new Set([0,...[...NET.L.keys()]]);let id=num(m.land,0,4,0)|0;if(!id||used.has(id))id=[1,2,3,4].find(i=>!used.has(i));if(!id){w.send({k:'no',t:'full'});setTimeout(()=>w.close(),400);return}
   w.id=id;NET.L.set(id,w);w.gone=()=>{NET.L.delete(id);hostSay({k:'bye',id});netGot({k:'bye',id})};const nm=clean(m.name,16)||'Player';w.send({k:'hi',id,T:netT(),wx:S.wx,P:[...NET.P.values()].map(p=>pubOf(p)).concat([{id:0,name:NET.name,...netMine()}])});hostSay({k:'in',id,name:nm},id);netGot({k:'in',id,name:nm});return}
- if(w.id==null)return;if(m.k=='g'){const to=num(m.to,0,4,-1)|0;if(to==0)netGot({...m,id:w.id});else NET.L.get(to)?.send({...m,id:w.id});return}if(!/^[pbc]$/.test(m.k))return;m.id=w.id;hostSay(m,w.id);netGot(m)}
+ if(w.id==null)return;if(/^[gxyaf]$/.test(m.k)){const to=num(m.to,0,4,-1)|0;if(to==0)netGot({...m,id:w.id});else NET.L.get(to)?.send({...m,id:w.id});return}if(!/^[pbcw]$/.test(m.k))return;m.id=w.id;hostSay(m,w.id);netGot(m)}
 function hostSay(m,not){for(const[i,w]of NET.L)if(i!==not)w.send(m)}
 const pubOf=p=>({id:p.id,name:p.name,b:p.b||[],i:p.i||{}});
-function netSend(m){if(NET.host){m.id=0;hostSay(m)}else NET.up?.send(m)}
+function netSend(m){if(NET.host){m.id=0;if(/^[gxyaf]$/.test(m.k))NET.L.get(m.to)?.send(m);else hostSay(m)}else NET.up?.send(m)}
 // ---------- joining ----------
 function joinWorld(code,quiet){keepName();code=clean(code,12).toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<5){netErr('Type the code from your friend');return}if(typeof Peer!='function'){netErr('This page cannot connect. Open the one-click file.');return}
  audio();if(!quiet)netErr('Looking for the world…');try{NET.peer&&NET.peer.destroy()}catch(e){}const p=peerNew();NET.peer=p;let ok=false;const fail=t=>{if(ok)return;ok=true;clearTimeout(late);try{p.destroy()}catch(e){}if(quiet)retry();else netErr(t)},late=setTimeout(()=>fail('No answer. Check the code, and that your friend has the world open.'),16000);
@@ -5188,17 +5253,17 @@ let netAt=0;function netTick(){if(!NET.on)return;if(NET.live&&(NET.host?NET.L.si
 setInterval(netTick,75);
 // ---------- what comes from the others: checked before it is used ----------
 function netGot(m){const id=num(m.id,0,4,-1)|0;if(m.k=='t'){NET.T0=num(m.T,0,1e7,netT());NET.at=performance.now();NET.wx=num(m.wx,0,2)|0;return}if(id<0||id==NET.me)return;let p=NET.P.get(id);
- if(m.k=='in'){if(p)dropPlayer(p);p={id,name:clean(m.name,16)||'Player',b:[],i:{},pos:null,B:new Map()};NET.P.set(id,p);if(!m.old){chatLine(id,null,`${p.name} has joined`);tone(520,.2,'triangle',.08,780);NET.bk=''}netChip();return}
- if(!p)return;if(m.k=='bye'){chatLine(id,null,`${p.name} has left`);dropPlayer(p);NET.P.delete(id);netChip();return}
+ if(m.k=='in'){if(p)dropPlayer(p);p={id,name:clean(m.name,16)||'Player',b:[],i:{},pos:null,B:new Map()};NET.P.set(id,p);if(!m.old){chatLine(id,null,`${p.name} has joined`);tone(520,.2,'triangle',.08,780);NET.bk=''}netChip();wKey='';if(accOk(p)){accBackup();accTell(p)}return}
+ if(!p)return;if(/^[xya]$/.test(m.k))return accGot(m,p);if(m.k=='w')return wGot(p,m);if(m.k=='f')return farmGot(p,m);if(m.k=='bye'){chatLine(id,null,`${p.name} has left`);dropPlayer(p);NET.P.delete(id);netChip();return}
  if(m.k=='p'&&Array.isArray(m.a)){const a=m.a;p.to=[num(a[0],-480,480),num(a[1],-60,400),num(a[2],-480,480),num(a[3],-1e4,1e4)];p.st=String(a[4]).slice(0,8);p.cr=!!a[5];const mv=String(a[6]||'').slice(0,12);if(mv!=p.mv){p.mv=mv;p.mt=0}p.act=String(a[7]||'').slice(0,12);p.ride=!!a[8];p.sw=!!a[9];p.torch=!!a[10];if(!p.pos)p.pos=p.to.slice();return}
  if(m.k=='b'){p.b=(Array.isArray(m.b)?m.b:[]).slice(0,140).filter(b=>Array.isArray(b)&&BP[b[1]]).map(b=>[num(b[0],0,1e6)|0,b[1],num(b[2],1,BP[b[1]].lv.length,1)|0,num(b[3],-470,470),num(b[4],-470,470),num(b[5],-20,20),clean(b[6],26)]);const i=m.i||{};p.i={e:num(i.e,0,5)|0,c:num(i.c,0,1e9)|0,r:num(i.r,0,4)|0,n:num(i.n,0,999)|0,w:num(i.w,0,8)|0,h:num(i.h,0,99)|0};syncBuilt(p);return}
  if(m.k=='c'){const t=clean(m.t,120);if(t)chatLine(id,p.name,t);return}
  if(m.k=='g'&&num(m.to,0,4,-1)==NET.me){const n=num(m.n,0,500)|0,g=String(m.g);if(n<1)return;if(g=='coins'){S.coins+=n;coinNote(n,'Gifts');toast(`${p.name} gave you ${n} coins`,4500)}else if(NAME[g]&&Object.hasOwn(NAME,g)){const s=ecoOpen()&&GOODS.includes(g)?Math.floor(putStore(g,n)):0;if(n>s)gain(g,n-s);toast(`${p.name} gave you ${n} ${NAME[g].toLowerCase()}`,4500)}else return;SFX.grand();save()}}
 // ---------- the villages of the others ----------
 function syncBuilt(p){if(!S||mode=='title')return;const e2=p.i.e||0,L0=LE;const want=new Map();for(const b of p.b)want.set(b.join()+'e'+e2,b);for(const[k,o]of p.B)if(!want.has(k)||!BUILT.includes(o)){if(BUILT.includes(o))raze(o);p.B.delete(k)}
- for(const[k,b]of want)if(!p.B.has(k)){const nm=b[1]=='home'?b[6]||`${p.name}`:'';LE=e2;const o=raise({u:(p.id+1)*100000+b[0]%90000,k:b[1],l:b[2],x:b[3],z:b[4],r:b[5],...(nm?{nm}:{})},false);LE=L0;o.rem=p.id;p.B.set(k,o)}if(typeof lodT!='undefined')lodT=0}
-function dropPlayer(p){for(const o of p.B.values())if(BUILT.includes(o))raze(o);p.B.clear();if(p.m){scene.remove(p.m,p.tag);p.tag.material.map.dispose();if(p.el)scene.remove(p.el);p.m=null}}
-function openTheirs(o){const p=NET.P.get(o.rem),b=o.rec,q=BP[b.k],rows=[];if(b.k=='home')rows.push({t:'Rest a little',d:'Fills your hearts.',b:[['Rest',()=>{closeAll();S.hp=S.max;P.st=stMax();toast('You feel strong again')}]]});if(b.k=='well')rows.push({t:'Drink',d:'Cool, clean water.',b:[['Drink',()=>{closeAll();drink()}]]});if(b.k=='bench'||b.k=='kiln'||b.k=='fire')rows.push({t:'Crafting',d:'Opens your crafting list.',b:[['Craft',()=>{closeAll();openBag('craft')}]]});if(p)rows.push({t:'Talk to the owner',d:'',b:[['Open',()=>openFriend(p.id)]]});panel(q.lv[b.l-1].n,p?`This belongs to ${p.name}.`:'',rows)}
+ for(const[k,b]of want)if(!p.B.has(k)){const nm=b[1]=='home'?b[6]||`${p.name}`:'';LE=e2;const o=raise({u:(p.id+1)*100000+b[0]%90000,k:b[1],l:b[2],x:b[3],z:b[4],r:b[5],...(nm?{nm}:{})},false);LE=L0;o.rem=p.id;o.src=b[0]%90000;p.B.set(k,o)}if(typeof lodT!='undefined')lodT=0}
+function dropPlayer(p){if(p.id===0)farmBack();for(const o of p.B.values())if(BUILT.includes(o))raze(o);p.B.clear();if(p.m){scene.remove(p.m,p.tag);p.tag.material.map.dispose();if(p.el)scene.remove(p.el);p.m=null}}
+function openTheirs(o){const p=NET.P.get(o.rem),b=o.rec,q=BP[b.k],rows=[];if(b.k=='home')rows.push({t:'Rest a little',d:'Fills your hearts.',b:[['Rest',()=>{closeAll();S.hp=S.max;P.st=stMax();toast('You feel strong again')}]]});if(b.k=='well')rows.push({t:'Drink',d:'Cool, clean water.',b:[['Drink',()=>{closeAll();drink()}]]});if(b.k=='bench'||b.k=='kiln'||b.k=='fire')rows.push({t:'Crafting',d:'Opens your crafting list.',b:[['Craft',()=>{closeAll();openBag('craft')}]]});theirRows(o,p,rows);if(p)rows.push({t:'Talk to the owner',d:'',b:[['Open',()=>openFriend(p.id)]]});panel(q.lv[b.l-1].n,p?`This belongs to ${p.name}.`:'',rows)}
 // ---------- the other players, walking ----------
 const PLOOK=i=>({f:false,cloth:PCOL[i],top:'#8a5033',skin:['#8a5033','#96593a','#7d4a2e','#9c6240','#84502f'][i],hair:'#1d1512',wrap:PCOL[i],sash:'#d9ae54',beard:i%3});
 function nameTag(t,col){const c=document.createElement('canvas');c.width=384;c.height=72;const x=c.getContext('2d');x.font='800 38px "Abhaya Libre","Noto Sans Sinhala",Georgia,serif';x.textAlign='center';x.textBaseline='middle';const w=Math.min(370,x.measureText(t).width+44);x.fillStyle='rgba(12,36,22,.78)';x.beginPath();x.roundRect?x.roundRect(192-w/2,6,w,60,16):x.rect(192-w/2,6,w,60);x.fill();x.fillStyle=col;x.fillRect(192-w/2+12,56,w-24,5);x.fillStyle='#fff';x.fillText(t,192,33,346);const m=new THREE.CanvasTexture(c);m.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:m,transparent:true,depthWrite:false,fog:false}));s.scale.set(2.8,.525,1);return s}
@@ -5208,18 +5273,18 @@ function netStep(dt){if(!NET.on)return;netClock();for(const p of NET.P.values())
   p.m.position.set(q[0],y,q[2]);p.m.rotation.y=q[3];const s=clamp(cd/11,1,4);p.tag.position.set(q[0],y+2.4+s*.1,q[2]);p.tag.scale.set(2.8*s,.525*s,1);p.mt=(p.mt||0)+dt*2.1;const mv=p.mv&&p.mt<1?p.mv:null;p.stf.visible=!p.act&&p.st!='swim'&&p.st!='climb';
   try{animate(p.m.userData.rig,{v:p.v,mode:/^(ground|air|swim|climb|glide|ride|roll|slide|skid|land|dive)$/.test(p.st)?p.st:'ground',crouch:p.cr,torch:p.torch,act:p.act||null,move:mv,mt:p.mt,vy:p.vy,up:Math.abs(p.vy),look:0,k:.5,hold:p.stf.visible,turn:0,roll:.5,dir:0},dt)}catch(e){if(!p.bad){p.bad=1;console.warn('pose',e)}}}}
 // one clock for everybody: the host's. Your own day count only goes forward with it.
-function netClock(){const h=((netT()%24)+24)%24,d=(h-S.hour+36)%24-12;if(NET.day0==null){NET.day0=1;S.hour=h;S.farm&&(S.farm.t=null);return}S.hour+=d;if(S.hour>=24){S.hour-=24;S.day++}else if(S.hour<0){S.hour+=24;S.day=Math.max(0,S.day-1)}if(!NET.host)S.wx=NET.wx}
-const landOf=(x,z)=>{if(!NET.on)return null;for(const p of NET.P.values()){const L=LANDS[p.id];if(dist(L[0],L[1],x,z)<(p.id?58:44))return p}for(const p of NET.P.values())if(p.b.some(b=>dist(b[3],b[4],x,z)<16))return p;return null};
+function netClock(){const h=evenToHour(((netT()%24)+24)%24),d=(h-S.hour+36)%24-12;if(NET.day0==null){NET.day0=1;S.hour=h;S.farm&&(S.farm.t=null);return}S.hour+=d;if(S.hour>=24){S.hour-=24;S.day++}else if(S.hour<0){S.hour+=24;S.day=Math.max(0,S.day-1)}if(!NET.host)S.wx=NET.wx}
+const landOf=(x,z)=>{if(!NET.on)return null;for(const p of NET.P.values()){if(p.id===landHelp())continue;const L=LANDS[p.id];if(dist(L[0],L[1],x,z)<(p.id?58:44))return p}for(const p of NET.P.values())if(p.id!==landHelp()&&p.b.some(b=>dist(b[3],b[4],x,z)<16))return p;return null};
 const nearFriend=()=>{if(!NET.on||room)return null;let b=null,m=2.6;for(const p of NET.P.values())if(p.pos){const d=dist(p.pos[0],p.pos[2],P.pos.x,P.pos.z);if(d<m&&Math.abs(p.pos[1]-P.pos.y)<4){m=d;b=p}}return b&&{label:`Talk to ${b.name}`,f:()=>openFriend(b.id)}};
 // ---------- lists, gifts and chat ----------
 function netChip(){const c=$('netc');c.textContent='';if(!NET.on)return;const n=1+NET.P.size;c.append(el('b','',NET.live?`Players: ${n} of ${MAXP}`:'Not connected'));if(NET.code&&NET.live){const s=el('span','',NET.code);s.dataset.notr='';c.append(s)}}
 $('netc').onclick=()=>openPlayers();
 const youTo=p=>p.pos?Math.round(dist(p.pos[0],p.pos[2],P.pos.x,P.pos.z)):0;
 function openPlayers(){if(!NET.on){toast('Open Online in the main menu to play with friends',3500);return}if(mode!='play'&&mode!='panel')return;const rows=[];if(NET.host&&NET.live)rows.push({t:NET.code?`Code: ${NET.code}`:'No code now',d:'Friends open the same game file, choose Online and type this code.',b:NET.code?[['Copy the code',()=>copyT(NET.code)]]:[]});
- rows.push({h:'Players'},{t:NET.name,d:`You. Land: ${tr(LANDS[NET.me][2])}`});for(const p of NET.P.values())rows.push({t:p.name,d:`Land: ${tr(LANDS[p.id][2])}. Houses: ${p.i.h||0}. Workers: ${p.i.w||0}. ${tr(RANKS[p.i.r||0][0])}, ${ERAS[p.i.e||0].y}.`,c:`${youTo(p)} m`,b:[['Go to the player',()=>p.pos&&visitPlace({n:p.name,x:p.pos[0]+2,z:p.pos[2],tx:p.pos[0],tz:p.pos[2]})],['Visit the village',()=>goVillage(p)],['Give',()=>openGive(p.id)]]});if(!NET.P.size)rows.push({t:'Nobody else is here yet',d:NET.host?'Give the code to your friends. Keep this window open.':''});
- rows.push({t:'Write a message',d:useTouch?'':'You can also press Enter while you play.',b:[['Write',()=>{closeAll();openChat()}]]});if(NET.host&&NET.live&&NET.P.size<MAXP-1)rows.push({t:'Invite without the code',d:'For friends on the same Wi-Fi, or when the code does not work.',b:[['Make an invite text',()=>openInvite()]]});panel('Players','',rows)}
+ rows.push({h:'Players'},{t:NET.name,d:`You. Land: ${tr(LANDS[NET.me][2])}`});for(const p of NET.P.values())rows.push({t:p.name,d:`Land: ${tr(LANDS[p.id][2])}. Houses: ${p.i.h||0}. Workers: ${p.i.w||0}. ${tr(RANKS[p.i.r||0][0])}, ${ERAS[p.i.e||0].y}.`,c:`${youTo(p)} m`,b:[['Go to the player',()=>p.pos&&visitPlace({n:p.name,x:p.pos[0]+2,z:p.pos[2],tx:p.pos[0],tz:p.pos[2]})],['Visit the village',()=>goVillage(p)],['Give',()=>openGive(p.id)],...(p.acc?[['Look after this village',()=>openHelp(p)]]:[])]});if(!NET.P.size)rows.push({t:'Nobody else is here yet',d:NET.host?'Give the code to your friends. Keep this window open.':''});
+ accRows(rows);rows.push({h:'More'},{t:'Write a message',d:useTouch?'':'You can also press Enter while you play.',b:[['Write',()=>{closeAll();openChat()}]]});if(NET.host&&NET.live&&NET.P.size<MAXP-1)rows.push({t:'Invite without the code',d:'For friends on the same Wi-Fi, or when the code does not work.',b:[['Make an invite text',()=>openInvite()]]});panel('Players','',rows)}
 function goVillage(p){const h=p.b.find(b=>b[1]=='home')||p.b[0],L=LANDS[p.id];visitPlace(h?{n:p.name,x:h[3]+Math.sin(h[5])*9,z:h[4]+Math.cos(h[5])*9,tx:h[3],tz:h[4]}:{n:p.name,x:L[0],z:L[1],tx:L[0]+1,tz:L[1]})}
-function openFriend(id){const p=NET.P.get(id);if(!p)return;P.bow=1.2;panel(p.name,`Houses: ${p.i.h||0}. Workers: ${p.i.w||0}. ${tr(RANKS[p.i.r||0][0])}.`,[{t:'Give something',d:'Coins, or goods from your bag and store.',b:[['Give',()=>openGive(id)]]},{t:'Say hello',d:'',b:[['Ayubowan!',()=>{netSay(tr('Ayubowan!'));closeAll()}],['Come and see my village',()=>{netSay(tr('Come and see my village'));closeAll()}]]},{t:'Visit the village',d:'',b:[['Go there',()=>goVillage(p)]]}])}
+function openFriend(id){const p=NET.P.get(id);if(!p)return;P.bow=1.2;panel(p.name,`Houses: ${p.i.h||0}. Workers: ${p.i.w||0}. ${tr(RANKS[p.i.r||0][0])}.`,[{t:'Give something',d:'Coins, or goods from your bag and store.',b:[['Give',()=>openGive(id)]]},{t:'Say hello',d:'',b:[['Ayubowan!',()=>{netSay(tr('Ayubowan!'));closeAll()}],['Come and see my village',()=>{netSay(tr('Come and see my village'));closeAll()}]]},{t:'Visit the village',d:'',b:[['Go there',()=>goVillage(p)]]},...(p.acc?[{t:'Look after this village',d:'You have full access.',b:[['Open',()=>openHelp(p)]]}]:[]),{t:'Full access to my village',d:accOk(p)?'Has full access':'Can only visit',b:[[accOk(p)?'Take access back':'Give full access',()=>{accSet(p,!accOk(p));openFriend(id)}]]}])}
 function give(id,g,n){const p=NET.P.get(id);if(!p||!NET.live)return;if(g=='coins'){if(S.coins<n)return;S.coins-=n;coinNote(-n,'Gifts')}else{if(have(g)<n)return;pay2({[g]:n})}netSend({k:'g',to:id,g,n});SFX.pick();toast(g=='coins'?`You gave ${n} coins to ${p.name}`:`You gave ${n} ${NAME[g].toLowerCase()} to ${p.name}`,2500);save();openGive(id)}
 function openGive(id){const p=NET.P.get(id);if(!p){closeAll();return}const rows=[{t:`${S.coins} coins`,d:'',b:[['Give 10',()=>give(id,'coins',10),S.coins<10],['Give 50',()=>give(id,'coins',50),S.coins<50]]}];for(const k of Object.keys(NAME))if(have(k)>0)rows.push({t:`${NAME[k]}: you have ${have(k)}`,d:'',b:[['Give 1',()=>give(id,k,1)],['Give 10',()=>give(id,k,10),have(k)<10]]});panel(`Give to ${p.name}`,'',rows)}
 const copyT=t=>{const ok=()=>toast('Copied',1500);try{navigator.clipboard.writeText(t).then(ok,()=>old())}catch(e){old()}function old(){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}};
@@ -5242,6 +5307,98 @@ $('nnew').onclick=()=>{$('nnew').dataset.pick='new';netVil()};$('ncamp').onclick
 $('nhost').onclick=()=>{hostWorld();lock()};$('njoin').onclick=()=>joinWorld($('ncode').value);$('ncode').addEventListener('keydown',e=>{if(e.key=='Enter')joinWorld($('ncode').value)});
 $('nans').onclick=async()=>{const o=$('nrep');try{const t=await answerInvite($('ninv').value.trim());o.hidden=false;o.value=t;$('ncopy').hidden=false;netErr('Send this reply text to your friend. The game starts when your friend puts it in.')}catch(e){netErr('This text is not right. Copy all of it.')}};$('ncopy').onclick=()=>{copyT($('nrep').value);netErr('Copied. Send it to your friend, then wait here.')};
 addEventListener('beforeunload',()=>{if(NET.on){save();try{NET.peer?.destroy()}catch(e){}}});
+
+</script>
+<script>
+// Full access: a player may let friends look after the village as if it were theirs. The village stays on its owner's computer.
+// A friend only asks; the owner's game checks every request, does the work and answers.
+const KEYB='gama-1850-online-bak',ACC={all:false,gr:new Map(),ask:new Map(),n:0,rate:new Map(),view:null};
+try{ACC.all=localStorage.getItem('gama-1850-acc')=='on'}catch(e){}
+const accKey=p=>p.id+'|'+p.name,accOk=p=>!!p&&(ACC.gr.has(accKey(p))?ACC.gr.get(accKey(p)):ACC.all),landHelp=()=>ghost&&ghost.to!=null?ghost.to:-1;
+function accButton(){$('nacc').textContent='Full access for friends: '+(ACC.all?'on':'off');$('nacc').setAttribute('aria-pressed',ACC.all)}
+$('nacc').onclick=()=>{accAll(!ACC.all)};accButton();
+// a copy of the village from before anybody else could touch it
+function accBackup(){if(ACC.saved||!NET.on||!S)return;ACC.saved=true;save();try{localStorage.setItem(KEYB,ownSave())}catch(e){}}
+const accTell=p=>netSend({k:'a',to:p.id,on:accOk(p)?1:0});
+function accAll(v){ACC.all=v;ACC.gr.clear();try{localStorage.setItem('gama-1850-acc',v?'on':'off')}catch(e){}accButton();if(NET.on){if(v)accBackup();for(const p of NET.P.values())accTell(p)}}
+function accSet(p,v){ACC.gr.set(accKey(p),v);if(v)accBackup();accTell(p);toast(v?`${p.name} can look after your village now`:`${p.name} cannot change your village any more`,3500)}
+function accRows(rows){rows.push({h:'Full access to my village'},{t:'Everybody who joins',d:'They can build, move, upgrade and take down buildings, choose work for the workers, work in your paddy field, and use your coins and goods.',b:[[ACC.all?'Turn off':'Turn on',()=>{accAll(!ACC.all);openPlayers()}]]});
+ for(const p of NET.P.values())rows.push({t:p.name,d:accOk(p)?'Has full access':'Can only visit',b:[[accOk(p)?'Take access back':'Give full access',()=>{accSet(p,!accOk(p));openPlayers()}]]});
+ let has=false;try{has=!!localStorage.getItem(KEYB)}catch(e){}if(has&&ACC.saved){let sure=false;rows.push({t:'Bring back my village from before',d:'Your village returns to how it was before friends got access today.',b:[['Bring back',e=>{if(!sure){sure=true;e.target.textContent='Really?';return}accRestore()}]]})}}
+function accRestore(){farmBack();let b=null;try{b=JSON.parse(localStorage.getItem(KEYB))}catch(e){}if(!b||!NET.on)return;const at=[P.pos.x,P.pos.z];closeAll();stopGhost();b.x=at[0];b.z=at[1];b.hour=S.hour;b.day=S.day;b.lastDay=S.lastDay;begin(b);NET.bk='';for(const p of NET.P.values()){p.B.clear();syncBuilt(p)}save();toast('Your village is back as it was',4000)}
+// ---------- the owner's side ----------
+const accFind=u=>S.built.find(b=>b.u%90000===u),accObj=b=>BUILT.find(o=>o.rec===b&&o.rem==null);
+function accLook(){const st={};for(const k of Object.keys(NAME)){const n=Math.floor(have(k));if(n>0)st[k]=n}return{c:S.coins,r:S.rank,e:eraN(),st,o:ecoOpen()?1:0,mx:WMAX[lvOf('office')]||0,w:eco().w.map(w=>[w.i,w.job,Math.round(w.m*100)]),up:Object.fromEntries(Object.keys(UPG).map(k=>[k,Math.max(lvOf(k),k=='store'?1:0)]))}}
+const accWhy=(k,x,z)=>{const q=siteWhy(k,x,z);return q[1]&&!q[2]&&q[1]<10?'':q[0]};
+function accDo(p,m){const q=m.q||{},id=q.op=='build'?q.b:null;
+ if(q.op=='look')return{};
+ if(q.op=='plot'){const i=num(q.i,0,15,-1)|0;if(S.farm?.mine.includes(i)&&Array.isArray(q.o)&&q.o.length==PK.length&&!(team&&team.k==i))plotIn(S.farm.plots[i],q.o);return{quiet:1}}
+ if(q.op=='build'){const k=q.b,B=BP[k],x=num(q.x,-470,470,NaN),z=num(q.z,-470,470,NaN);if(!B||!Object.hasOwn(BP,k)||x!==x||z!==z)return{no:'This cannot be done'};if((B.rank||0)>S.rank)return{no:'This building is not open yet'};if(S.built.length>=140)return{no:'The village is full'};const w=accWhy(k,x,z);if(w)return{no:w};const c=B.lv[0].c;if(!has2(c))return{no:'Not enough materials in this village'};pay2(c);const b={u:S.uid++,k,x:+x.toFixed(2),z:+z.toFixed(2),r:num(q.r,-20,20)%TAU,l:1};S.built.push(b);raise(b,true);checkRank();return{ok:'Built',s:B.lv[0].n}}
+ if(/^(up|del|move)$/.test(q.op)){const b=accFind(num(q.u,0,1e6,-1)|0),o=b&&accObj(b);if(!b||!o)return{no:'The owner is working on it now'};const B=BP[b.k];
+  if(q.op=='up'){const nx=B.lv[b.l];if(!nx)return{no:'This is as fine as it gets.'};if((nx.rank||0)>S.rank)return{no:'This building is not open yet'};if(!has2(nx.c))return{no:'Not enough materials in this village'};if(bd().j?.u==b.u)return{no:'The owner is working on it now'};pay2(nx.c);b.l++;const inside=room==o.house&&o.house;raze(o);const n=raise(b,true);if(inside)room=n.house;checkRank();return{ok:'Upgraded',s:nx.n}}
+  if(q.op=='del'){const c={};for(const[k,n]of Object.entries(B.lv[0].c))c[k]=Math.floor(n/2);pay2(c,1);S.built.splice(S.built.indexOf(b),1);dropSettler(b);raze(o);return{ok:'Taken down',s:B.lv[b.l-1].n}}
+  const x=num(q.x,-470,470,NaN),z=num(q.z,-470,470,NaN),old=[b.x,b.z,b.r];if(x!==x||z!==z)return{no:'This cannot be done'};if(room&&room==o.house)return{no:'The owner is working on it now'};raze(o);const turn=dist(x,z,b.x,b.z)<.05,w=turn?'':accWhy(b.k,x,z);if(!w){b.x=turn?b.x:+x.toFixed(2);b.z=turn?b.z:+z.toFixed(2);b.r=num(q.r,-20,20,old[2])%TAU}reRaise(b);if(!w&&dist(P.pos.x,P.pos.z,b.x,b.z)<BP[b.k].r){const l=landing(b.x+Math.sin(b.r)*(BP[b.k].r+2),b.z+Math.cos(b.r)*(BP[b.k].r+2));if(l&&!room){P.pos.set(l[0],H(...l)+.05,l[1]);P.vel.set(0,0,0)}}return w?{no:w}:{ok:turn?'Turned':'Moved',s:B.lv[b.l-1].n}}
+ if(!ecoOpen()&&/^(job|hire|upg)$/.test(q.op))return{no:'The village office is not open yet'};
+ if(q.op=='job'){const w=eco().w.find(w=>w.i===q.i);if(!w||!Object.hasOwn(JOBS,q.j)||q.j=='tea'&&eraN()<3)return{no:'This cannot be done'};w.job=q.j;w.now=null;w.why='';return{ok:'New work',s:WK[w.i][0]}}
+ if(q.op=='hire'){const i=num(q.i,0,WK.length-1,-1)|0;if(i<0||eco().w.some(w=>w.i==i))return{no:'This cannot be done'};if(eco().w.length>=WMAX[lvOf('office')])return{no:'The office is full. Upgrade the village office to hire more workers.'};hire(i);return{ok:'Hired',s:WK[i][0]}}
+ if(q.op=='upg'){const k=q.g,u=Object.hasOwn(UPG,k)&&UPG[k];if(!u)return{no:'This cannot be done'};const l=Math.max(lvOf(k),k=='store'?1:0),c=u.c[l];if(!c)return{no:'This is as fine as it gets.'};if(!has2(c))return{no:'Not enough materials in this village'};pay2(c,-1,'Village upgrades');eco().up[k]=l+1;if(k=='yard'&&!l&&!Object.keys(yardQ()).length)Object.assign(yardQ(),{plank:-1,cstone:-1});news(`${u.n}: ready`);lookKey='';centreLook();villageLevel();return{ok:'Upgraded',s:u.n}}
+ if(q.op=='take'){const n=num(q.n,1,100,0)|0,g=String(q.g);if(n<1)return{no:'This cannot be done'};if(g=='coins'){if(S.coins<n)return{no:'Not enough materials in this village'};S.coins-=n;coinNote(-n,'Gifts');return{ok:'Taken',s:'coins',g,n}}if(!Object.hasOwn(NAME,g)||have(g)<n)return{no:'Not enough materials in this village'};pay2({[g]:n});return{ok:'Taken',s:NAME[g],g,n}}
+ return{no:'This cannot be done'}}
+function accReq(p,m){const now=performance.now(),r=(ACC.rate.get(p.id)||[]).filter(t=>now-t<1000);if(r.length>24)return;r.push(now);ACC.rate.set(p.id,r);let a;if(!accOk(p))a={no:'The owner has not given you full access'};else if(mode=='title')a={no:'The owner is not in the world'};else{try{a=accDo(p,m)}catch(e){console.warn('access',e);a={no:'This cannot be done'}}if(a.ok){SFX.pick();chatLine(p.id,null,`${p.name}. ${tr(a.ok)}: ${tr(a.s||'')}${a.n?' '+a.n:''}`);save();NET.bk=''}}
+ if(a.quiet)return;if(offOpen)drawOffice();netSend({k:'y',to:p.id,r:num(m.r,0,1e9)|0,...a,v:a.no&&!accOk(p)?null:accLook()})}
+// ---------- the friend's side ----------
+function accAsk(p,q,then){if(!NET.live||!NET.P.has(p.id))return;const r=++ACC.n;ACC.ask.set(r,{id:p.id,q,then,t:performance.now()});for(const[k,a]of ACC.ask)if(performance.now()-a.t>15000)ACC.ask.delete(k);netSend({k:'x',to:p.id,r,q})}
+function accGot(m,p){if(num(m.to,0,4,-1)!==NET.me)return;
+ if(m.k=='a'){const on=!!m.on,was=p.acc;p.acc=on;if(on&&!was){toast(`${p.name} gave you full access to the village`,5500);tone(520,.2,'triangle',.08,780)}else if(!on&&was){toast(`${p.name} took the full access back`,4000);if(ghost?.to==p.id)stopGhost();if(p.id===0)farmBack()}return}
+ if(m.k=='x')return accReq(p,m);
+ const a=ACC.ask.get(m.r);if(!a||a.id!==p.id)return;ACC.ask.delete(m.r);if(m.v&&typeof m.v=='object')p.vil=m.v;
+ if(m.no)toast(clean(m.no,120),3000);else if(m.ok){knock();toast(clean(m.ok,30),1600);if(a.q.op=='take'&&m.g===a.q.g&&(num(m.n,1,100,0)|0)===a.q.n){if(m.g=='coins'){S.coins+=a.q.n;coinNote(a.q.n,'Gifts')}else gain(m.g,a.q.n);save()}}
+ if(a.then)a.then(!m.no)}
+const vHas=(v,c)=>Object.entries(c).every(([k,n])=>num(k=='coins'?v.c:v.st?.[k],0,1e9)>=n);
+const accGo=(p,f)=>ok=>{if(mode=='panel'||mode=='play')f(p)};
+function openHelp(p){if(!p.acc){toast('The owner has not given you full access');return}accAsk(p,{op:'look'},()=>helpPage(p))}
+function helpPage(p){const v=p.vil;if(!v||mode!='play'&&mode!='panel')return;panel(`Village of ${p.name}`,`${num(v.c,0,1e9)|0} coins. Workers: ${(v.w||[]).length} of ${num(v.mx,0,8)|0}.`,[
+ {t:'Build here',d:'Uses the materials of this village.',b:[['Choose',()=>helpBuild(p)]]},{t:'Buildings',d:'Walk to a building and use it to move, upgrade or take it down.',b:[['Go there',()=>goVillage(p)]]},
+ {t:'Store and coins',d:'Take goods, or put yours in.',b:[['Open',()=>helpStore(p)]]},{t:'Workers',d:'Hire workers and choose their jobs.',b:[['Open',()=>helpWork(p),!v.o]]},{t:'Upgrades',d:'Office, store, market, school and roads.',b:[['Open',()=>helpUp(p),!v.o]]}])}
+const backRow=p=>({t:'Back',d:'',b:[['Back',()=>helpPage(p)]]});
+function helpBuild(p){const v=p.vil;if(!v)return openHelp(p);panel('Build',`Village of ${p.name}`,[...Object.entries(BP).map(([k,b])=>{const lock=(b.rank||0)>v.r,c=b.lv[0].c,no=!vHas(v,c);return{t:b.n,d:b.d,c:lock?`Opens when your camp is a ${RANKS[b.rank][0].toLowerCase()}`:costText(c),bad:lock||no,b:[['Place',()=>{closeAll();startGhost(k);if(ghost)ghost.to=p.id},lock||no]]}}),backRow(p)])}
+function helpStore(p){const v=p.vil,T=(g,n)=>()=>accAsk(p,{op:'take',g,n},()=>helpStore(p));panel('Store and coins',`Village of ${p.name}`,[{t:`${num(v.c,0,1e9)|0} coins`,d:'',b:[['Take 10',T('coins',10),v.c<10],['Take 50',T('coins',50),v.c<50]]},...Object.keys(v.st||{}).filter(k=>Object.hasOwn(NAME,k)).map(k=>{const n=num(v.st[k],0,1e6)|0;return{t:`${NAME[k]}: ${n}`,d:'',b:[['Take 1',T(k,1),n<1],['Take 10',T(k,10),n<10]]}}),{t:'Put my goods in',d:'',b:[['Give',()=>openGive(p.id)]]},backRow(p)])}
+function helpWork(p){const v=p.vil,W=(v.w||[]).filter(w=>WK[w[0]]&&JOBS[w[1]]);panel('Workers',`Workers: ${W.length} of ${num(v.mx,0,8)|0}`,[...W.map(w=>({t:WK[w[0]][0],d:JOBS[w[1]].n,c:`Happy: ${num(w[2],0,100)|0}%`,b:[['Change work',()=>helpJob(p,w[0])]]})),{h:'People who look for work'},...WK.map((q,i)=>W.some(w=>w[0]==i)?null:{t:q[0],d:'',c:`Pay: ${q[6]} coins a day`,b:[['Hire',()=>accAsk(p,{op:'hire',i},()=>helpWork(p)),W.length>=v.mx]]}).filter(Boolean),backRow(p)])}
+function helpJob(p,i){panel(WK[i][0],'Choose the work',[...Object.entries(JOBS).filter(([k])=>k!='tea'||p.vil.e>2).map(([k,j])=>({t:j.n,d:j.d,b:[['Choose',()=>accAsk(p,{op:'job',i,j:k},()=>helpWork(p))]]})),backRow(p)])}
+function helpUp(p){const v=p.vil;panel('Upgrades',`Village of ${p.name}`,[...Object.entries(UPG).map(([k,u])=>{const l=num(v.up?.[k],0,9)|0,c=u.c[l];return c?{t:u.n,d:u.d[l],c:costText(c),bad:!vHas(v,c),b:[['Upgrade',()=>accAsk(p,{op:'upg',g:k},()=>helpUp(p)),!vHas(v,c)]]}:{t:u.n,d:'This is as fine as it gets.'}}),backRow(p)])}
+// a finished building of a friend
+function theirRows(o,p,rows){if(!p?.acc)return;const b=o.rec,q=BP[b.k],nx=q.lv[b.l],u=o.src;if(u==null)return;const go=x=>()=>{closeAll();accAsk(p,x)};
+ if(nx)rows.push({t:`Upgrade to ${nx.n.toLowerCase()}`,d:'Uses the materials of this village.',c:costText(nx.c),b:[['Upgrade',go({op:'up',u})]]});else if(q.lv.length>1)rows.push({t:'Fully upgraded',d:'This is as fine as it gets.'});
+ rows.push({t:'Turn or move it',d:'Free. Nothing is lost.',b:[['Turn',go({op:'move',u,x:b.x,z:b.z,r:b.r+TAU/8})],['Move it',()=>{closeAll();startGhost(b.k);if(ghost){ghost.to=p.id;ghost.mv=u;ghost.r=ghost.t=b.r}}]]});
+ let sure=false;rows.push({t:'Take it down',d:'The owner gets half of the first materials back.',b:[['Take down',e=>{if(!sure){sure=true;e.target.textContent='Really?';return}go({op:'del',u})()}]]},{t:'Look after this village',d:'',b:[['Open',()=>openHelp(p)]]})}
+function placeTheirs(g){const p=NET.P.get(g.to);stopGhost();if(!p)return;const w={x:+g.x.toFixed(2),z:+g.z.toFixed(2),r:g.t%TAU};accAsk(p,g.mv!=null?{op:'move',u:g.mv,...w}:{op:'build',b:g.k,...w})}
+// ---------- one world, one story: what is done once is done for everybody ----------
+// The host shares all progress. A guest shares only what was done since joining, so an old village cannot finish the host's story.
+const QST=['shell','herd','smith','farmer'];
+const wSnap=()=>({lit:[...S.lit],sh:[...S.shell],co:[...S.cow],ir:[...S.iron],q:QST.map(k=>S.q[k]||0),cp:Object.entries(S.camps).filter(([,c])=>c.d>=0).map(([i,c])=>[+i,+(S.day-c.d)])});
+function wMine(){const a=wSnap();if(NET.host)return{...a,r:S.rank};const b=ACC.base||(ACC.base=wSnap()),df=(x,y)=>x.filter(v=>!y.includes(v)),at=Object.fromEntries((b.cp||[]).map(([i,g])=>[i,(ACC.bday??S.day)-g]));return{lit:df(a.lit,b.lit),sh:df(a.sh,b.sh),co:df(a.co,b.co),ir:df(a.ir,b.ir),q:a.q.map((v,i)=>v>b.q[i]?v:0),cp:a.cp.filter(([i,g])=>S.day-g!==at[i])}}
+let wKey='';function wSend(force){if(!NET.live||!S||mode=='title')return;const m=wMine(),k=JSON.stringify(m);if(!force&&k==wKey)return;wKey=k;netSend({k:'w',...m})}
+const ints=(a,hi)=>[...new Set((Array.isArray(a)?a:[]).slice(0,60).filter(v=>Number.isInteger(v)&&v>=0&&v<hi))];
+function wGot(p,m){if(!S||mode=='title')return;let ch=false;const by=t=>chatLine(p.id,null,t);
+ for(const i of ints(m.lit,BEACONS.length))if(!S.lit.includes(i)){S.lit.push(i);reveal(BEACONS[i].x,BEACONS[i].z,150);ch=true;by(`${tr(BEACONS[i].name)}: ${tr('burns for everybody')}`);tone(392,.5,'triangle',.1,523);if(S.lit.length==5)S.won=true}
+ for(const[k,l]of[['shell',m.sh],['cow',m.co],['iron',m.ir]])for(const i of ints(l,200))if(!S[k].includes(i)){S[k].push(i);ch=true}
+ QST.forEach((k,i)=>{const v=num(m.q?.[i],0,2)|0,o=S.q[k]||0;if(k=='farmer'){if(v>0&&!o){S.q.farmer=1;const F=ACC.fp||S.farm;F.mine=[...new Set([...F.mine,...FARM.own])];take('seed',12);if(!tier('dig'))giveTool('dig',1);ch=true;by(tr('The rice fields are open for everybody'))}if(v==2&&S.q.farmer==1){S.q.farmer=2;ch=true}return}
+  if(v==2&&o!=2){S.q[k]=2;ch=true;if(k=='shell'){S.max++;S.hp=S.max;by(tr('The wedding shells are found. Everybody gets one more heart.'))}if(k=='herd'){S.ele=true;by(tr('The buffalo are home. Everybody can call Raja the elephant.'))}if(k=='smith'){S.dmg=2;by(tr('The ore is found. Everybody has an iron-capped staff.'))}}});
+ for(const c of Array.isArray(m.cp)?m.cp.slice(0,30):[]){const i=num(c?.[0],0,99,-1)|0,d=S.day-(num(c?.[1],0,99999,999)|0),q=CAMPS.find(c=>c.i===i),s=S.camps[i];if(!q||s&&s.d>=d||S.day-d>=3)continue;S.camps[i]={d,box:0,stole:stoleOf(q)};q.dead=null;ch=true}
+ if(p.id===0){const r=num(m.r,0,4)|0;if(r>S.rank){S.rank=r;ch=true;by(tr('New buildings are open for everybody'))}}
+ if(ch){hudKey='';save()}}
+// ---------- the host's paddy field, worked together ----------
+const PK=['s','p','w','g','q','d','c','n','f','m','sc','n2','old','fill','drain'],PMAX=[4,1.2,1.4,1,1,1,1.2,1e5,1,1,1,60,1,1,1],plotOut=o=>PK.map(k=>+(+(o[k]??(k=='f'?.8:0))).toFixed(3)),plotIn=(o,a)=>{PK.forEach((k,i)=>{const v=num(a[i],0,PMAX[i]);o[k]=/^(s|m|sc|n2|old|fill|drain)$/.test(k)?Math.round(v):v});return o};
+const plotSig=o=>({s:o.s==3?2:o.s,p:o.p||0,c:o.c||0,m:o.m||0,sc:o.sc||0,fill:o.fill||0,drain:o.drain||0,d:o.d||0});
+function farmShare(){if(!NET.on||!NET.live||!S||mode=='title')return;if(NET.host){if(S.farm?.mine.length)for(const p of NET.P.values())if(accOk(p))netSend({k:'f',to:p.id,m:S.farm.mine,P:S.farm.plots.map(plotOut)})}}
+function farmGot(p,m){if(p.id!==0||!p.acc||num(m.to,0,4,-1)!==NET.me||!S?.farm||!Array.isArray(m.P)||m.P.length!=16||!m.P.every(Array.isArray))return;const now=performance.now();if(!ACC.fp){ACC.fp={plots:S.farm.plots,mine:S.farm.mine};S.farm.plots=m.P.map(()=>({s:0}));ACC.hold=[];ACC.sig=[];P.work=null;toast('You can work in the paddy field of the host now',4500)}
+ S.farm.mine=ints(m.m,16);S.farm.plots.forEach((o,k)=>{if(!(ACC.hold[k]>now)){plotIn(o,m.P[k]);ACC.sig[k]=plotSig(o)}})}
+function farmBack(){const f=ACC.fp;if(!f)return;ACC.fp=null;if(S?.farm){S.farm.plots=f.plots;S.farm.mine=f.mine;S.farm.t=null;P.work=null}}
+// my own work on the host's plots goes to the host at once
+function farmMine(){if(!ACC.fp||!S?.farm)return;const p=NET.P.get(0);if(!p||!NET.live)return;S.farm.plots.forEach((o,k)=>{const a=ACC.sig[k],b=plotSig(o);if(!a)return;if(a.s!=b.s||a.p!=b.p||a.c!=b.c||a.m!=b.m||a.sc!=b.sc||b.fill&&!a.fill||b.drain&&!a.drain||b.d<a.d-.2){ACC.hold[k]=performance.now()+2500;netSend({k:'x',to:0,r:0,q:{op:'plot',i:k,o:plotOut(o)}})}ACC.sig[k]=b})}
+setInterval(()=>{if(!NET.on)return;farmShare();wSend()},1000);setInterval(farmMine,200);
+// the save keeps your own plots, never the borrowed ones
+const ownSave=()=>{const f=ACC.fp;if(!f)return JSON.stringify(S);const a=S.farm.plots,b=S.farm.mine;S.farm.plots=f.plots;S.farm.mine=f.mine;const t=JSON.stringify(S);S.farm.plots=a;S.farm.mine=b;return t};
 
 </script>
 <script>
@@ -5477,7 +5634,7 @@ $('view').addEventListener('webglcontextlost',e=>{e.preventDefault();hold=true;s
 </script>
 <script>
 // New versions reach every copy of the game. The one-click file asks one fixed address; a newer game is downloaded, checked, kept in this browser and started from then on. Saves are not touched.
-const VERN=80,VERS='0.8',UPDATE_URL=window.UPDATE_TEST||'https://dinethpabasara05-cmd.github.io/gama-1850/';
+const VERN=91,VERS='0.8.1',UPDATE_URL=window.UPDATE_TEST||'https://dinethpabasara05-cmd.github.io/gama-1850/';
 const canUpd=()=>/^https?:/.test(UPDATE_URL)&&!window.claude&&!/claude/i.test(location.host);
 const updLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const updDB=f=>new Promise((ok,no)=>{const q=indexedDB.open('gama-1850-upd',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('f','readwrite'),r=f(t.objectStore('f'));t.oncomplete=()=>{q.result.close();ok(r&&r.result)};t.onerror=t.onabort=()=>no(t.error)}});
@@ -5572,7 +5729,7 @@ const fresh=()=>({hp:5,max:5,oil:0,got:[],lit:[],gone:[],chests:[],q:{elder:0,sh
 let S=fresh();
 const KEY='gama-1850-v1';let saved=null;
 try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-function save(){if(mode=='title')return;S.x=P.pos.x;S.z=P.pos.z;S.yaw=yaw;S.seen=seen.join('');S.at=Date.now();try{localStorage.setItem(NET.on?KEY2:KEY,JSON.stringify(S))}catch(e){}updAuto()}
+function save(){if(mode=='title')return;S.x=P.pos.x;S.z=P.pos.z;S.yaw=yaw;S.seen=seen.join('');S.at=Date.now();try{localStorage.setItem(NET.on?KEY2:KEY,ownSave())}catch(e){}updAuto()}
 
 // ---------- models ----------
 const legs=(w,l,h,r,c)=>[[-w,l],[w,l],[-w,-l],[w,-l]].map(([x,z])=>{const m=new THREE.Mesh(merge([part(cyl(r,r*.85,h,6),c,[0,-h/2,0])]),MAT);m.position.set(x,h,z);m.castShadow=m.receiveShadow=true;return m});
@@ -5658,14 +5815,12 @@ function music(dt){if(!AC)return;noteT-=dt;if(noteT>0)return;const fight=foes.so
 const SFX={hit:()=>tone(180,.13,'square',.12,70),swing:()=>tone(420,.12,'triangle',.07,160),pick:()=>[523,659,784].forEach((f,i)=>tone(f,.22,'triangle',.13,f,i*.07)),hurt:()=>tone(150,.3,'sawtooth',.12,55),jump:()=>tone(240,.12,'sine',.08,400),grand:()=>[262,330,392,523,659,784].forEach((f,i)=>tone(f,1.4,'triangle',.13,f,i*.13)),trumpet:()=>{tone(300,.5,'sawtooth',.08,620);tone(620,.5,'sawtooth',.06,380,.45)}};
 
 // ---------- weather ----------
-// Most mornings are sunny and most evenings bring rain, but each day rolls its own dice.
+// Most days are dry. Rain comes every third or fourth day, by daylight, so that the player sees it and the fields drink.
 const FORCE=['Weather: natural','Weather: sunny','Weather: rain'];
-function forecast(day,h){const r=seeded(day*97+13),a=r(),b=r(),c=r(),d=r(),e=r(),f=r();const span=(s,n)=>smooth(s,s+.6,h)*(1-smooth(n-.6,n,h)),lead=(s,n)=>smooth(s-1,s+.1,h)*(1-smooth(n-.5,n+.5,h));
-  let rain=0,cloud=.22+.25*e,over=0;const add=(s,n,p,o)=>{rain=Math.max(rain,span(s,n)*p);over=Math.max(over,lead(s,n)*o);cloud=Math.max(cloud,lead(s,n)*(.35+.6*o))};
-  if(day==0||c<.78)add(15.6+d,17.4+e*2.9,.7+f*.3,1);      // evening rain
-  if(day>0&&a<.22)add(6.2,9+d*1.5,.45+f*.4,.9);            // a wet morning now and then
-  if(day>0&&b<.4)add(6.9+e*.5,8.8+f*.5,.42,.12);                 // sun shower: rain and sunshine together
-  if(f<.3)add(21.2,23.4,.5,.9);
+const rainDay=d=>d%7==2||d%7==6;
+function forecast(day,h){const r=seeded(day*97+13),a=r(),b=r(),c=r(),d=r(),e=r(),f=r();const span=(s,n)=>smooth(s,s+.6,h)*(1-smooth(n-.6,n,h)),lead=(s,n)=>smooth(s-1.6,s+.1,h)*(1-smooth(n-.5,n+.8,h));
+  let rain=0,cloud=.18+.3*e,over=0;const add=(s,n,p,o)=>{rain=Math.max(rain,span(s,n)*p);over=Math.max(over,lead(s,n)*o);cloud=Math.max(cloud,lead(s,n)*(.35+.6*o))};
+  if(rainDay(day)){const s=9+c*4.5;add(s,s+3+d*1.8,.7+f*.3,1);if(b<.35)add(s+4.9,s+6.2,.42,.12)} // one good rain, sometimes a sun shower after it
   return{rain,cloud,over}}
 let boom=0,saidRain=false;
 function stepWeather(dt){let f=S.wx==1?{rain:0,cloud:.22,over:0}:S.wx==2?{rain:.95,cloud:1,over:1}:forecast(NET.on?netDay():S.day,S.hour);if(mode=='title')f={rain:0,cloud:.35,over:0};const k=Math.min(1,dt*(S.wx?.7:.45));
@@ -5966,7 +6121,7 @@ function step(dt){if(P.stop>0){P.stop-=dt;dt*=.08}else if(P.slow>0){P.slow-=dt;d
   W.room+=(((room||ocInside(P.pos))&&mode!='title'?1:0)-W.room)*Math.min(1,dt*4);{const sp=hyp(P.vel.x,P.vel.z);runK+=((mode=='play'&&!P.ride?smooth(6.5,10,sp):0)-runK)*Math.min(1,dt*3);if(mode=='play'&&!room&&sp>2&&time-lookT>1.8&&!P.guard){const a=(Math.atan2(-P.vel.x,-P.vel.z)-yaw+Math.PI*3)%TAU-Math.PI;if(Math.abs(a)<2.3)yaw+=a*Math.min(1,dt*.75)}const f=baseFov+(inEyes()?12:W.room*10)+(calmMotion?0:runK*7);if(Math.abs(cam.fov-f)>.05){cam.fov=f;cam.updateProjectionMatrix()}}
   {const q=mode=='title'?cam.position:P.pos;let b=HOUSES[0];for(const o of HOUSES)if(dist(o.x,o.z,q.x,q.z)<dist(b.x,b.z,q.x,q.z))b=o;uRoof.value.set(b.x,b.z,b.c,b.s)}lifeInside(time,dt);
   stepWeather(dt);stepRiver(dt);stepFarm(dt);stepSpeech(dt);camW+=((mode=='play'&&!room?(P.alert>0?1.5:runK*.8):0)-camW)*Math.min(1,dt*2);
-  if(mode=='play'){S.hour+=dt/25;if(S.hour>=24){S.hour-=24;S.day++}S.mins+=dt/60;const n=dt>.034?Math.ceil(dt/.034):1;for(let i=0;i<n&&mode=='play';i++){stepPlayer(dt/n)}stepFoes(dt);pickups(time);stepVillage(dt);stepCraft(dt);stepCamps(dt);stepPlace(dt);music(dt);
+  if(mode=='play'){S.hour+=dt*hourRate(S.hour);if(S.hour>=24){S.hour-=24;S.day++}S.mins+=dt/60;const n=dt>.034?Math.ceil(dt/.034):1;for(let i=0;i<n&&mode=='play';i++){stepPlayer(dt/n)}stepFoes(dt);pickups(time);stepVillage(dt);stepCraft(dt);stepCamps(dt);stepPlace(dt);music(dt);
     const u=usable(),a=$('ask');a.hidden=!u&&!P.ride;if(u||P.ride){const t=P.ride?'Climb down':u.label;if(a.dataset.t!=t){a.dataset.t=t;a.textContent='';if(!u||u.f){const b=document.createElement('b');b.textContent=useTouch?'Use':'E';a.append(b)}a.append(t)}}else a.dataset.t='';
     if(++tick%4==0){hud();mini();reveal(P.pos.x,P.pos.z);const r=region(P.pos.x,P.pos.z);if(r!=lastRegion&&P.pos.y>-1.05&&H(P.pos.x,P.pos.z)>.2){lastRegion=r;flash('place',r,2600)}}
     if((saveT+=dt)>6){saveT=0;save()}}
