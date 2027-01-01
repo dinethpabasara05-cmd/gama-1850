@@ -1,19 +1,19 @@
 {
- "n": 100,
- "v": "0.9.0",
+ "n": 103,
+ "v": "0.9.2",
  "file": "index.html",
- "size": 10316822,
- "sha": "5359b7e628aac2d7874672fe568065fa03e6a5aadf524a7ffe7bb3352addb256",
+ "size": 10384185,
+ "sha": "6473258c3e5010f49ab98a88cb13d31db0743f51b771a37dae087df36c7015b9",
  "en": [
-  "Soft picture with depth, and heavy jungle everywhere",
-  "Seven old stone halls with guarded treasure",
-  "Hunting, and true sizes for everything",
-  "Real movement and livelier village people"
+  "A much bigger map with two new lands",
+  "Treasure forest: leaf maps, digging and old coins",
+  "Four stone keys open the king’s chest",
+  "An isle with a broken ship, and three new stone halls"
  ],
  "si": [
-  "ගැඹුර තියෙන මෘදු පින්තූරයක්, හැමතැනම ඝන කැලෑව",
-  "මුර කරපු නිධන් තියෙන පරණ ගල් ශාලා හතක්",
-  "දඩයම, සහ හැම දේටම ඇත්ත ප්‍රමාණය",
-  "ඇත්ත චලනය සහ වඩා ජීවමාන ගමේ මිනිස්සු"
+  "අලුත් ඉඩම් දෙකක් එක්ක ගොඩක් ලොකු සිතියමක්",
+  "නිධි වනය: පුස්කොළ සිතියම්, හෑරීම සහ පරණ කාසි",
+  "ගල් යතුරු හතරකින් රජුගේ පෙට්ටිය ඇරෙනවා",
+  "කැඩුණු නැවක් තියෙන දූවක්, සහ අලුත් ගල් ශාලා තුනක්"
  ]
 }
